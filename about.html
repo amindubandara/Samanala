@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Samanala Complex</title>
+  <meta name="description" content="About Samanala Hydro Power Complex under Electricity Generation Lanka (Pvt) Ltd (EGL) - Administration, Workforce, Irrigation Impact & Leadership.">
+
+  <link rel="icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="shortcut icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="apple-touch-icon" href="images/EGL-NEW.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261217">
+
+  <style>
+    .about-page-wrap {
+      padding: 40px 0 60px;
+      background: var(--bg-page);
+    }
+    .about-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .about-highlight-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--egl-maroon);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .about-highlight-card.green-top {
+      border-top-color: var(--egl-green);
+    }
+    .about-highlight-val {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--egl-maroon-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .about-highlight-lbl {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .about-content-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow-md);
+    }
+    .about-content-card p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+    .about-content-card p:last-child {
+      margin-bottom: 0;
+    }
+    .about-leadership-box {
+      margin-top: 28px;
+      padding: 22px 26px;
+      background: linear-gradient(135deg, #fff6f8 0%, #f5faee 100%);
+      border-left: 4px solid var(--egl-maroon);
+      border-radius: var(--radius-md);
+    }
+    .about-leadership-box h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--egl-maroon-dark);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/EGL-NEW.png?v=2" alt="EGL - Electricity Generation Lanka (Pvt) Ltd" class="egl-nav-logo">
+        <div class="logo-text">
+          <span class="brand-title" data-i18n="brandSubtitle">Samanala Complex</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="navHome">HOME</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link active" data-i18n="navAbout">ABOUT US</a></li>
+          <li class="nav-item dropdown">
+            <a href="index.html#stations" class="nav-link"><span data-i18n="navStations">POWER STATIONS</span> <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+            <div class="dropdown-panel">
+              <div class="dropdown-grid">
+                <div class="dropdown-col">
+                  <a href="station.html?id=SMW" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stSMW">Samanalawewa Power Station</span></a>
+                  <a href="station.html?id=KUK" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stKUK">Kukule Ganga Power Station</span></a>
+                  <a href="station.html?id=UMA" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stUMA">Uma Oya Power Station</span></a>
+                </div>
+                <div class="dropdown-col">
+                  <a href="station.html?id=ING" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stING">Inginiyagala Power Station</span></a>
+                  <a href="station.html?id=UDA" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stUDA">Udawalawa Power Station</span></a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link" data-i18n="navNews">NEWS</a></li>
+          <li class="nav-item"><a href="visit-us.html" class="nav-link" data-i18n="navVisitUs">VISIT US</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-i18n="navContacts">CONTACTS</a></li>
+          <li class="nav-item">
+            <div class="header-lang-switch">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="si">සිං</button>
+              <button class="lang-btn" data-lang="ta">தமி</button>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-lang">
+        <span class="mobile-drawer-lang-title" data-i18n="selectLanguage">Select Language / භාෂාව / மொழி:</span>
+        <div class="lang-switch-mobile">
+          <button class="lang-btn active" data-lang="en">English (EN)</button>
+          <button class="lang-btn" data-lang="si">සිංහල (SI)</button>
+          <button class="lang-btn" data-lang="ta">தமிழ் (TA)</button>
+        </div>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link" data-i18n="navHome">HOME</a></li>
+        <li><a href="about.html" class="mobile-link" data-i18n="navAbout">ABOUT US</a></li>
+        <li><a href="index.html#stations" class="mobile-link" data-i18n="navStations">POWER STATIONS</a></li>
+        <li><a href="news.html" class="mobile-link" data-i18n="navNews">NEWS</a></li>
+        <li><a href="visit-us.html" class="mobile-link" data-i18n="navVisitUs">VISIT US</a></li>
+        <li><a href="contact.html" class="mobile-link" data-i18n="navContacts">CONTACTS</a></li>
+        <li style="margin-top:10px;"><a href="contact.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main style="padding-top: 82px;">
+    <div class="news-hero-banner" style="margin-bottom: 0;">
+      <div class="news-banner-inner container">
+        <h1 class="news-banner-title" data-i18n="aboutBannerTitle">About Us</h1>
+        <p class="news-banner-sub" data-i18n="aboutBannerSub">Administrative Office & Asset Management for Samanala Complex Hydropower Stations under EGL.</p>
+      </div>
+    </div>
+
+    <section class="about-page-wrap">
+      <div class="container">
+        <div class="about-highlights-grid">
+          <div class="about-highlight-card">
+            <div class="about-highlight-val">841 GWh</div>
+            <div class="about-highlight-lbl">Average Annual Energy Dispatch (14% National Demand)</div>
+          </div>
+          <div class="about-highlight-card green-top">
+            <div class="about-highlight-val">380</div>
+            <div class="about-highlight-lbl">Total Workforce (18 Engineers, 203 Technical, 150 Skilled)</div>
+          </div>
+          <div class="about-highlight-card">
+            <div class="about-highlight-val">117,477+ ha</div>
+            <div class="about-highlight-lbl">Cultivated Lands Supported with Irrigation Water</div>
+          </div>
+          <div class="about-highlight-card green-top">
+            <div class="about-highlight-val">25+ Years</div>
+            <div class="about-highlight-lbl">Providing Green Energy & Flood Mitigation</div>
+          </div>
+        </div>
+
+        <div class="about-content-card">
+          <p>
+            Samanala complex is the administrative office of the five major hydropower stations in EGL. Samanala complex administrates Samanalawewa, Kukuleganga, Uma Oya, Udawalawa and Inginiyagala hydropower stations. The Deputy General Manager (Samanala Complex) holds the responsibility of asset ownership of Samanala Complex hydropower stations.
+          </p>
+          <p>
+            Samanala Complex power stations contribute to an average of 14% of annual Sri Lankan electricity demand by dispatching an average of 841 GWh of energy to the nation. Samanala complex provides clean renewable energy to the nation.
+          </p>
+          <p>
+            The total employee capacity of the Samanala complex in January 2024 is 380 persons. This team consists of 18 nos. of engineers, one accountant, a human resource officer, 203 nos. of skilled grade technical personnel, and 150 nos. of other skilled trade employees. The teamwork of these dedicated, self-motivated, friendly professionals is the key factor for the success of this prestigious hydropower complex.
+          </p>
+          <p>
+            Samanala complex has successfully achieved its primary objective of providing green energy while optimizing water usage over the last 25 years. Samanalawewa and Udawalawa power stations released water to 915 and 48,562 hectares of cultivated lands, while Inginiyagala and Uma Oya released water to 48,000 and 20,000 hectares respectively. On the other hand, the Kukuleganga power station, which is operated as a run-of-the-river type, contributes a tremendous amount of electricity generation while mitigating floods in the lower basin of the Kukuleganga river.
+          </p>
+          <p>
+            The office of the Deputy General Manager (Samanala Complex) provides administration, strategic planning, performance monitoring, engineering services, financing, and human resource management to the Samanala Complex power stations. There are 31 nos. of dedicated professionals working at the office providing essential services to stakeholders to operate their core business.
+          </p>
+
+          <div class="about-leadership-box" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+            <div style="flex: 0 0 180px; text-align: center;">
+              <img src="images/director-samanala.jpg?v=2" alt="P I A S Perera - Director - Samanala Complex" style="width: 180px; height: 210px; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: var(--shadow-md); margin: 0 auto 10px;">
+              <div style="font-family: var(--font-heading); font-weight: 800; font-size: 1.05rem; color: var(--text-main);">P I A S Perera</div>
+              <div style="font-size: 0.84rem; font-weight: 600; color: var(--egl-maroon);">Director - Samanala Complex</div>
+            </div>
+            <div style="flex: 1 1 300px;">
+              <h3><i class="fa-solid fa-user-tie"></i> Complex Leadership</h3>
+              <p style="margin-bottom: 10px;">
+                At present, <strong>Eng. USH Ambepitya</strong>, an Electrical Engineer with 34 years of experience, holds the office of the Deputy General Manager (Samanala Complex) and manages the technical, financial, operational, and human resources development perspectives of the Samanala complex.
+              </p>
+              <p style="margin-bottom: 0;">
+                Samanala complex is dedicated to serving the national grid by providing efficient involvement in its professional capacity to safeguard the vision and mission of Electricity Generation Lanka (Pvt) Ltd. while enhancing the corporate values of EGL.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer" id="contact">
+    <div class="container footer-top">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="images/EGL-NEW.png?v=2" alt="EGL Logo">
+          <span data-i18n="brandSubtitle">SAMANALA COMPLEX</span>
+        </div>
+        <p data-i18n="footerAbout">A key hydro-generation division under Electricity Generation Lanka (Pvt) Ltd (EGL). Operating Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala, and Udawalawa power stations to deliver clean, reliable electricity across Sri Lanka.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="navStations">Power Stations</h4>
+        <ul class="footer-links">
+          <li><a href="station.html?id=SMW">Samanalawewa (120 MW)</a></li>
+          <li><a href="station.html?id=KUK">Kukule Ganga (70 MW)</a></li>
+          <li><a href="station.html?id=UMA">Uma Oya (120 MW)</a></li>
+          <li><a href="station.html?id=ING">Inginiyagala (11.25 MW)</a></li>
+          <li><a href="station.html?id=UDA">Udawalawa (6 MW)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact DGM Office</h4>
+        <ul class="footer-links">
+          <li>No: 158/5, New Town, Ratnapura</li>
+          <li>Tel: +94 45 222 5002 / 5003</li>
+          <li>Email: dgm.dgmsc@egl.lk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="footerCopy">&copy; 2026 Samanala Hydro Power Complex. Electricity Generation Lanka (Pvt) Ltd (EGL) • Sri Lanka. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261217"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageHeadTitle">Power Station Details | Samanala Complex</title>
+  
+  <!-- Favicon / Browser Tab Icon -->
+  <link rel="icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="shortcut icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="apple-touch-icon" href="images/EGL-NEW.png">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=20261217">
+
+  <style>
+    .station-page-main {
+      padding: 120px 0 80px;
+      min-height: calc(100vh - 350px);
+      background: #fdfafb;
+    }
+
+    .station-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .station-breadcrumb a {
+      color: var(--egl-maroon);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .station-breadcrumb a:hover {
+      color: var(--egl-maroon-dark);
+      text-decoration: underline;
+    }
+
+    .station-breadcrumb .sep {
+      color: #cbd5e1;
+    }
+
+    .station-detail-container {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+      border: 1px solid #f1e4e8;
+      overflow: hidden;
+    }
+
+    .station-detail-header-bar {
+      padding: 36px 44px 20px;
+      border-bottom: 1px solid #f1e4e8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: linear-gradient(180deg, #fff9fb 0%, #ffffff 100%);
+    }
+
+    .station-detail-heading {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.01em;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .station-nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-nav-pills .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .station-nav-pills .btn-pill:hover {
+      background: var(--egl-maroon);
+      color: #ffffff;
+      border-color: var(--egl-maroon);
+    }
+
+    .station-detail-body {
+      padding: 36px 44px 48px;
+    }
+
+    @media (max-width: 900px) {
+      .station-detail-header-bar,
+      .station-detail-body {
+        padding: 24px;
+      }
+      .station-detail-heading {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="main-header sticky-header" id="mainHeader">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/EGL-NEW.png?v=2" alt="EGL - Electricity Generation Lanka (Pvt) Ltd" class="egl-nav-logo">
+        <div class="logo-text">
+          <span class="brand-title" data-i18n="brandSubtitle">Samanala Complex</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="navHome">HOME</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link" data-i18n="navAbout">ABOUT US</a></li>
+          <li class="nav-item dropdown">
+            <a href="index.html#stations" class="nav-link active"><span data-i18n="navStations">POWER STATIONS</span> <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+            <div class="dropdown-panel">
+              <div class="dropdown-grid">
+                <div class="dropdown-col">
+                  <a href="station.html?id=SMW" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stSMW">Samanalawewa Power Station</span>
+                  </a>
+                  <a href="station.html?id=KUK" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stKUK">Kukule Ganga Power Station</span>
+                  </a>
+                  <a href="station.html?id=UMA" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stUMA">Uma Oya Power Station</span>
+                  </a>
+                </div>
+                <div class="dropdown-col">
+                  <a href="station.html?id=ING" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stING">Inginiyagala Power Station</span>
+                  </a>
+                  <a href="station.html?id=UDA" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stUDA">Udawalawa Power Station</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link" data-i18n="navNews">NEWS</a></li>
+          <li class="nav-item"><a href="visit-us.html" class="nav-link" data-i18n="navVisitUs">VISIT US</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-i18n="navContacts">CONTACTS</a></li>
+          <li class="nav-item">
+            <div class="header-lang-switch">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="si">සිං</button>
+              <button class="lang-btn" data-lang="ta">தமி</button>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Toggle Button -->
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-lang">
+        <span class="mobile-drawer-lang-title" data-i18n="selectLanguage">Select Language / භාෂාව / மொழி:</span>
+        <div class="lang-switch-mobile">
+          <button class="lang-btn active" data-lang="en">English (EN)</button>
+          <button class="lang-btn" data-lang="si">සිංහල (SI)</button>
+          <button class="lang-btn" data-lang="ta">தமிழ் (TA)</button>
+        </div>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link" data-i18n="navHome">HOME</a></li>
+        <li><a href="about.html" class="mobile-link" data-i18n="navAbout">ABOUT US</a></li>
+        <li><a href="index.html#stations" class="mobile-link" data-i18n="navStations">POWER STATIONS</a></li>
+        <li><a href="news.html" class="mobile-link" data-i18n="navNews">NEWS</a></li>
+        <li><a href="visit-us.html" class="mobile-link" data-i18n="navVisitUs">VISIT US</a></li>
+        <li><a href="contact.html" class="mobile-link" data-i18n="navContacts">CONTACTS</a></li>
+        <li style="margin-top:10px;">
+          <a href="contact.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- MAIN STATION CONTENT AREA -->
+  <main class="station-page-main">
+    <div class="container">
+      <nav class="station-breadcrumb">
+        <a href="index.html"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">HOME</span></a>
+        <span class="sep">/</span>
+        <a href="index.html#stations"><span data-i18n="navStations">POWER STATIONS</span></a>
+        <span class="sep">/</span>
+        <span id="stationBreadcrumbName">Samanalawewa Power Station</span>
+      </nav>
+
+      <article class="station-detail-container">
+        <div class="station-detail-header-bar">
+          <h1 class="station-detail-heading" id="stationPageHeading">SAMANALAWEWA HYDRO POWER STATION</h1>
+          <div class="station-nav-pills" id="stationNavPills"></div>
+        </div>
+        <div class="station-detail-body" id="stationPageContent"></div>
+      </article>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer" id="contact">
+    <div class="container footer-top">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="images/EGL-NEW.png?v=2" alt="EGL Logo">
+          <span data-i18n="brandSubtitle">SAMANALA COMPLEX</span>
+        </div>
+        <p data-i18n="footerAbout">
+          A key hydro-generation division under Electricity Generation Lanka (Pvt) Ltd (EGL). Operating Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala, and Udawalawa power stations to deliver clean, reliable electricity across Sri Lanka.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="navStations">Power Stations</h4>
+        <ul class="footer-links">
+          <li><a href="station.html?id=SMW">Samanalawewa (120 MW)</a></li>
+          <li><a href="station.html?id=KUK">Kukule Ganga (70 MW)</a></li>
+          <li><a href="station.html?id=UMA">Uma Oya (120 MW)</a></li>
+          <li><a href="station.html?id=ING">Inginiyagala (11.25 MW)</a></li>
+          <li><a href="station.html?id=UDA">Udawalawa (6 MW)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact DGM Office</h4>
+        <ul class="footer-links">
+          <li>No: 158/5, New Town, Ratnapura</li>
+          <li>Tel: +94 45 222 5002 / 5003</li>
+          <li>Email: dgm.dgmsc@egl.lk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="footerCopy">&copy; 2026 Samanala Hydro Power Complex. Electricity Generation Lanka (Pvt) Ltd (EGL) • Sri Lanka.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JS for data and translations -->
+  <script src="app.js?v=20261217"></script>
+
+  <!-- Standalone Station Page Renderer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const stationId = (urlParams.get('id') || 'SMW').toUpperCase();
+      renderDedicatedStationPage(stationId);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTimeout(() => renderDedicatedStationPage(stationId), 50);
+        });
+      });
+    });
+
+    function renderDedicatedStationPage(stationId) {
+      if (typeof STATIONS_DATA === 'undefined') return;
+      const st = STATIONS_DATA.find(s => s.id === stationId) || STATIONS_DATA[0];
+      const t = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[currentLang]) ? TRANSLATIONS[currentLang] : {};
+      const stationName = (currentLang === 'si' && st.nameSi) ? st.nameSi : (currentLang === 'ta' && st.nameTa) ? st.nameTa : st.name;
+      const category = (currentLang === 'si' && st.categorySi) ? st.categorySi : (currentLang === 'ta' && st.categoryTa) ? st.categoryTa : st.category;
+      const imgCaption = (currentLang === 'si' && st.imgCaptionSi) ? st.imgCaptionSi : (currentLang === 'ta' && st.imgCaptionTa) ? st.imgCaptionTa : (st.imgCaption || st.name);
+
+      document.title = `${stationName} | Samanala Complex`;
+      const breadcrumbName = document.getElementById('stationBreadcrumbName');
+      if (breadcrumbName) breadcrumbName.innerText = stationName;
+
+      const heading = document.getElementById('stationPageHeading');
+      if (heading) heading.innerText = stationName.toUpperCase();
+
+      const currentIndex = STATIONS_DATA.findIndex(s => s.id === st.id);
+      const prevStation = STATIONS_DATA[(currentIndex - 1 + STATIONS_DATA.length) % STATIONS_DATA.length];
+      const nextStation = STATIONS_DATA[(currentIndex + 1) % STATIONS_DATA.length];
+
+      const navPills = document.getElementById('stationNavPills');
+      if (navPills) {
+        navPills.innerHTML = `
+          <a href="station.html?id=${prevStation.id}" class="btn-pill"><i class="fa-solid fa-chevron-left"></i> ${t.prevStation || 'Prev Station'}</a>
+          <a href="station.html?id=${nextStation.id}" class="btn-pill">${t.nextStation || 'Next Station'} <i class="fa-solid fa-chevron-right"></i></a>
+        `;
+      }
+
+      const content = document.getElementById('stationPageContent');
+      if (!content) return;
+
+      const specsArray = (currentLang === 'si' && st.specsDetailsSi) ? st.specsDetailsSi
+                       : (currentLang === 'ta' && st.specsDetailsTa) ? st.specsDetailsTa
+                       : st.specsDetails;
+
+      const specsListHtml = (specsArray && specsArray.length > 0)
+        ? specsArray.map(item => `<li><strong>${item.label}:</strong> ${item.val}</li>`).join('')
+        : `<li><strong>Capacity:</strong> ${st.capacity} (${st.unitCapacity})</li>`;
+
+      const paragraphsArray = (currentLang === 'si' && st.paragraphsSi) ? st.paragraphsSi
+                            : (currentLang === 'ta' && st.paragraphsTa) ? st.paragraphsTa
+                            : st.paragraphs;
+
+      const paragraphsHtml = (paragraphsArray && paragraphsArray.length > 0)
+        ? paragraphsArray.map(p => `<p>${p}</p>`).join('')
+        : `<p>${st.description}</p>`;
+
+      let galleryHtml = '';
+      if (st.gallery && st.gallery.length > 0) {
+        galleryHtml = `
+          <div class="station-gallery-section">
+            <h3 class="station-section-heading" style="font-size:1.3rem; font-weight:700; margin-bottom:16px; color:#111827;">
+              <i class="fa-solid fa-camera-retro"></i> ${t.galleryTitle || 'Visual Gallery & Infrastructure'}
+            </h3>
+            <div class="station-gallery-row">
+              ${st.gallery.map(g => {
+                const cap = (currentLang === 'si' && g.captionSi) ? g.captionSi
+                          : (currentLang === 'ta' && g.captionTa) ? g.captionTa
+                          : g.caption;
+                return `
+                  <div class="station-gallery-item">
+                    <img src="${g.img}" alt="${cap}" loading="lazy" />
+                    <div class="station-gallery-caption" style="padding:10px 14px; font-size:0.86rem; color:#475569;">${cap}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      content.innerHTML = `
+        <div class="station-top-grid">
+          <div class="station-hero-image-wrap">
+            <img src="${st.img}" alt="${stationName}" />
+            <div class="station-hero-image-overlay" style="position:absolute; bottom:0; left:0; right:0; padding:20px; background:linear-gradient(transparent, rgba(0,0,0,0.85)); color:#fff;">
+              <span class="caption-tag" style="background:#79122c; padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:700;"><i class="fa-solid fa-bolt"></i> ${category}</span>
+              <div class="caption-title" style="font-size:1.1rem; font-weight:700; margin-top:6px;">${imgCaption}</div>
+            </div>
+          </div>
+          <div class="station-specs-panel">
+            <div style="font-weight:700; margin-bottom:14px; color:#111827; font-size: 1.1rem; display:flex; justify-content:space-between; align-items:center;">
+              <span><i class="fa-solid fa-list-check" style="color:#79122c;"></i> ${t.specsTitle || 'Technical Specifications'}</span>
+              <span style="background:#f1f5f9; padding:4px 10px; border-radius:6px; font-size:0.85rem; color:#64748b;">${st.capacity}</span>
+            </div>
+            <ul>${specsListHtml}</ul>
+          </div>
+        </div>
+
+        <div class="station-overview-paragraphs">
+          <h3 class="station-section-heading" style="font-size:1.3rem; font-weight:700; margin-bottom:16px; color:#111827;">
+            <i class="fa-solid fa-book-open" style="color:#79122c;"></i> ${t.overviewTitle || 'Engineering Overview & Operation'}
+          </h3>
+          ${paragraphsHtml}
+        </div>
+
+        ${galleryHtml}
+      `;
+    }
+  </script>
+</body>
+</html>

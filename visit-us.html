@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Station Visits | Samanala Complex</title>
+  <meta name="description" content="Educational and technical observation tours across Samanalawewa, Kukule Ganga, Inginiyagala, and Udawalawa power stations.">
+
+  <link rel="icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="shortcut icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="apple-touch-icon" href="images/EGL-NEW.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261217">
+</head>
+
+<body>
+  <header class="main-header" id="mainHeader">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/EGL-NEW.png?v=2" alt="EGL - Electricity Generation Lanka (Pvt) Ltd" class="egl-nav-logo">
+        <div class="logo-text">
+          <span class="brand-title" data-i18n="brandSubtitle">Samanala Complex</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="navHome">HOME</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link" data-i18n="navAbout">ABOUT US</a></li>
+          <li class="nav-item dropdown">
+            <a href="index.html#stations" class="nav-link"><span data-i18n="navStations">POWER STATIONS</span> <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+            <div class="dropdown-panel">
+              <div class="dropdown-grid">
+                <div class="dropdown-col">
+                  <a href="station.html?id=SMW" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stSMW">Samanalawewa Power Station</span></a>
+                  <a href="station.html?id=KUK" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stKUK">Kukule Ganga Power Station</span></a>
+                  <a href="station.html?id=UMA" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stUMA">Uma Oya Power Station</span></a>
+                </div>
+                <div class="dropdown-col">
+                  <a href="station.html?id=ING" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stING">Inginiyagala Power Station</span></a>
+                  <a href="station.html?id=UDA" class="dropdown-item"><i class="fa-solid fa-water dropdown-dam-icon"></i><span data-i18n="stUDA">Udawalawa Power Station</span></a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link" data-i18n="navNews">NEWS</a></li>
+          <li class="nav-item"><a href="visit-us.html" class="nav-link active" data-i18n="navVisitUs">VISIT US</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-i18n="navContacts">CONTACTS</a></li>
+          <li class="nav-item">
+            <div class="header-lang-switch">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="si">සිං</button>
+              <button class="lang-btn" data-lang="ta">தமி</button>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-lang">
+        <span class="mobile-drawer-lang-title" data-i18n="selectLanguage">Select Language / භාෂාව / மொழி:</span>
+        <div class="lang-switch-mobile">
+          <button class="lang-btn active" data-lang="en">English (EN)</button>
+          <button class="lang-btn" data-lang="si">සිංහල (SI)</button>
+          <button class="lang-btn" data-lang="ta">தமிழ் (TA)</button>
+        </div>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link" data-i18n="navHome">HOME</a></li>
+        <li><a href="about.html" class="mobile-link" data-i18n="navAbout">ABOUT US</a></li>
+        <li><a href="index.html#stations" class="mobile-link" data-i18n="navStations">POWER STATIONS</a></li>
+        <li><a href="news.html" class="mobile-link" data-i18n="navNews">NEWS</a></li>
+        <li><a href="visit-us.html" class="mobile-link" data-i18n="navVisitUs">VISIT US</a></li>
+        <li><a href="contact.html" class="mobile-link" data-i18n="navContacts">CONTACTS</a></li>
+        <li style="margin-top:10px;"><a href="contact.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="visit-view-section" style="padding-top: 82px;">
+    <div class="visit-hero-banner">
+      <div class="visit-banner-inner container">
+        <h1 class="visit-banner-title" data-i18n="visitBannerTitle">Power Station Visits</h1>
+        <p class="visit-banner-sub" data-i18n="visitBannerSub">Educational and technical observation tours across Samanalawewa, Kukule Ganga (Dam visits only), Inginiyagala, and Udawalawa power stations.</p>
+      </div>
+    </div>
+
+    <div class="visit-main-wrapper container" style="width: 100%; max-width: 100%; margin: 40px 0;">
+      <h2 class="visit-section-title" data-i18n="visitDestTitle"><i class="fa-solid fa-location-dot" style="color:var(--egl-maroon);"></i> Available Stations for Educational Visits</h2>
+
+      <div class="visit-destinations-grid">
+        <div class="visit-dest-card">
+          <div class="visit-dest-img" style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge">Sabaragamuwa • Belihuloya</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title">Samanalawewa Power Station &amp; Dam</h3>
+            <p class="dest-desc">Explore the 100m rockfill dam across the Walawe Ganga and the 120 MW powerhouse complex nestled in the scenic Belihuloya valley.</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Belihuloya / Balangoda</li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Prior Approval (3–4 Days Advance)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visit-dest-card">
+          <div class="visit-dest-img" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d0fbb180c5f5?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge">Kalutara / Ratnapura • Kalawana</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title">Kukule Ganga (Dam Visits Only)</h3>
+            <p class="dest-desc">Observe the concrete gravity diversion dam, spillway gates, and intake structure on the Kukule Ganga. Note: Underground powerhouse access is restricted; dam visits only.</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Molkawa / Kalawana</li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Dam Observation Only • Prior Clearance</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visit-dest-card">
+          <div class="visit-dest-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge">Eastern Province • Ampara</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title">Inginiyagala Power Station (Gal Oya)</h3>
+            <p class="dest-desc">Visit Sri Lanka's historic multi-purpose hydro station at Senanayake Samudraya, supporting both power generation and Gal Oya irrigation.</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Inginiyagala, Ampara</li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Official Letterhead Request Required</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visit-dest-card">
+          <div class="visit-dest-img" style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge">Walawe Basin • Udawalawa</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title">Udawalawa Power Station</h3>
+            <p class="dest-desc">Inspect the downstream irrigation-integrated hydro station located adjacent to the Udawalawa reservoir bund. (Note: Uma Oya visits are currently unavailable due to maintenance.)</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Udawalawa, Ratnapura</li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Prior Clearance Required</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="visit-guidelines-box">
+        <h3 class="guidelines-title" data-i18n="guidelinesTitle"><i class="fa-solid fa-clipboard-check" style="color:var(--egl-green);"></i> Visitor Application Guidelines &amp; Booking Rules</h3>
+        <p data-i18n="guidelinesSub" style="color:#64748b; font-size:0.95rem;">To schedule a visit to Samanalawewa, Kukule Ganga (Dam), Inginiyagala, or Udawalawa, please follow the official booking procedure:</p>
+
+        <div class="guidelines-steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4 data-i18n="step1Title">Advance Booking (3–4 Days)</h4>
+            <p data-i18n="step1Desc">Submit your visit request at least 3 to 4 days prior to the planned tour date. Visiting hours are strictly 8:30 AM to 4:00 PM.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4 data-i18n="step2Title">Official Letterhead (PDF)</h4>
+            <p data-i18n="step2Desc">Attach an official request letter in PDF format on your organization's letterhead listing participant details (NIC/names) and vehicle numbers.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4 data-i18n="step3Title">Security Clearance &amp; Tour</h4>
+            <p data-i18n="step3Desc">Upon approval from the DGM Office (Ratnapura), present valid IDs at the station security gate for your guided tour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer" id="contact">
+    <div class="container footer-top">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="images/EGL-NEW.png?v=2" alt="EGL Logo">
+          <span data-i18n="brandSubtitle">SAMANALA COMPLEX</span>
+        </div>
+        <p data-i18n="footerAbout">A key hydro-generation division under Electricity Generation Lanka (Pvt) Ltd (EGL). Operating Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala, and Udawalawa power stations to deliver clean, reliable electricity across Sri Lanka.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="navStations">Power Stations</h4>
+        <ul class="footer-links">
+          <li><a href="station.html?id=SMW">Samanalawewa (120 MW)</a></li>
+          <li><a href="station.html?id=KUK">Kukule Ganga (70 MW)</a></li>
+          <li><a href="station.html?id=UMA">Uma Oya (120 MW)</a></li>
+          <li><a href="station.html?id=ING">Inginiyagala (11.25 MW)</a></li>
+          <li><a href="station.html?id=UDA">Udawalawa (6 MW)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact DGM Office</h4>
+        <ul class="footer-links">
+          <li>No: 158/5, New Town, Ratnapura</li>
+          <li>Tel: +94 45 222 5002 / 5003</li>
+          <li>Email: dgm.dgmsc@egl.lk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="footerCopy">&copy; 2026 Samanala Hydro Power Complex. Electricity Generation Lanka (Pvt) Ltd (EGL) • Sri Lanka. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261217"></script>
+</body>
+</html>

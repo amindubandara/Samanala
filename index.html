@@ -1,0 +1,1271 @@
+'
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samanala Hydro Power Complex | Sri Lanka Power Generation</title>
+  <meta name="description"
+    content="Official Portal of the Samanala Hydro Power Complex (EGL) - Powering Sri Lanka with clean hydroelectric energy. Daily generation statistics, reservoir monitoring, power stations (Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala, Udawalawa), and power station visit bookings.">
+  <meta name="keywords"
+    content="Samanala Complex, Samanalawewa Power Station, Kukule Ganga, Uma Oya, Inginiyagala, Udawalawa, Sri Lanka Hydropower, EGL, CEB, Daily Statistics">
+
+  <!-- Favicon / Browser Tab Icon -->
+  <link rel="icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="shortcut icon" type="image/png" href="images/EGL-NEW.png">
+  <link rel="apple-touch-icon" href="images/EGL-NEW.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Chart.js for Live Telemetry -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=20261217">
+</head>
+
+<body>
+
+  <!-- Main Corporate Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container nav-wrapper">
+      <a href="#home" onclick="showHomeView('#hero'); return false;" class="brand-logo">
+        <img src="images/EGL-NEW.png?v=2" alt="EGL - Electricity Generation Lanka (Pvt) Ltd" class="egl-nav-logo">
+        <div class="logo-text">
+          <span class="brand-title" data-i18n="brandSubtitle">Samanala Complex</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="index.html" class="nav-link active"
+              id="navHomeLink" data-i18n="navHome">HOME</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link"
+              id="navAboutLink" data-i18n="navAbout">ABOUT US</a></li>
+          <li class="nav-item dropdown">
+            <a href="#stations" onclick="showHomeView('#stations'); return false;" class="nav-link"
+              id="navStationsLink"><span data-i18n="navStations">POWER STATIONS</span> <i
+                class="fa-solid fa-chevron-down nav-arrow"></i></a>
+            <div class="dropdown-panel">
+              <div class="dropdown-grid">
+                <div class="dropdown-col">
+                  <a href="#station/SMW" onclick="openStationPage('SMW'); return false;" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stSMW">Samanalawewa Power Station</span>
+                  </a>
+                  <a href="#station/KUK" onclick="openStationPage('KUK'); return false;" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stKUK">Kukule Ganga Power Station</span>
+                  </a>
+                  <a href="#station/UMA" onclick="openStationPage('UMA'); return false;" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stUMA">Uma Oya Power Station</span>
+                  </a>
+                </div>
+                <div class="dropdown-col">
+                  <a href="#station/ING" onclick="openStationPage('ING'); return false;" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stING">Inginiyagala Power Station</span>
+                  </a>
+                  <a href="#station/UDA" onclick="openStationPage('UDA'); return false;" class="dropdown-item">
+                    <i class="fa-solid fa-water dropdown-dam-icon"></i>
+                    <span data-i18n="stUDA">Udawalawa Power Station</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link" id="navNewsLink"
+              data-i18n="navNews">NEWS</a></li>
+          <li class="nav-item"><a href="visit-us.html" class="nav-link"
+              id="navVisitUsLink" data-i18n="navVisitUs">VISIT US</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link"
+              id="navContactsLink" data-i18n="navContacts">CONTACTS</a></li>
+          <li class="nav-item">
+            <div class="header-lang-switch">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="si">සිං</button>
+              <button class="lang-btn" data-lang="ta">தமி</button>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="btn btn-egl-login nav-pill-btn"
+              data-i18n="navLogin">LOGIN</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Toggle Button -->
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-lang">
+        <span class="mobile-drawer-lang-title" data-i18n="selectLanguage">Select Language / භාෂාව / மொழி:</span>
+        <div class="lang-switch-mobile">
+          <button class="lang-btn active" data-lang="en">English (EN)</button>
+          <button class="lang-btn" data-lang="si">සිංහල (SI)</button>
+          <button class="lang-btn" data-lang="ta">தமிழ் (TA)</button>
+        </div>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-link" data-i18n="navHome">HOME</a></li>
+        <li><a href="about.html" class="mobile-link" data-i18n="navAbout">ABOUT US</a></li>
+        <li><a href="#stations" onclick="showHomeView('#stations');" class="mobile-link" data-i18n="navStations">POWER
+            STATIONS</a></li>
+        <li><a href="news.html" class="mobile-link" id="mobileNewsLink" data-i18n="navNews">NEWS</a></li>
+        <li><a href="visit-us.html" class="mobile-link" id="mobileVisitUsLink" data-i18n="navVisitUs">VISIT US</a></li>
+        <li><a href="contact.html" class="mobile-link" id="mobileContactsLink" data-i18n="navContacts">CONTACTS</a></li>
+        <li style="margin-top:10px;">
+          <a href="contact.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HOME VIEW CONTAINER (Wraps all landing page sections) -->
+  <div id="homeViewContainer">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-video-wrap">
+        <img src="images/hero-bg.jpg" alt="Samanala Hydro Power Complex" class="hero-background-video">
+        <div class="hero-video-overlay"></div>
+      </div>
+      <div class="hero-slider">
+        <div class="hero-slide active">
+          <div class="container hero-container">
+            <div class="hero-content">
+              <h1 class="hero-title" data-i18n="heroTitle">
+                Powering Sri Lanka’s Future Through <span class="gradient-text">Sustainable Hydropower</span> Generation
+              </h1>
+              <div class="hero-cta-group">
+                <a href="#telemetry" class="btn btn-primary-gradient btn-lg">
+                  <i class="fa-solid fa-chart-line"></i> <span data-i18n="heroBtnTelemetry">View Daily Statistics</span>
+                </a>
+                <a href="#stations" class="btn btn-glass btn-lg">
+                  <i class="fa-solid fa-layer-group"></i> <span data-i18n="heroBtnStations">Explore 5 Power
+                    Stations</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Floating KPI Dashboard -->
+      <div class="hero-stats-band">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrap icon-cyan">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-val-wrap">
+                  <span class="stat-num" id="totalCapacityNum">327.3</span>
+                  <span class="stat-unit">MW</span>
+                </div>
+                <span class="stat-label" data-i18n="kpiCapacity">Total Installed Capacity</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap icon-blue">
+                <i class="fa-solid fa-water"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-val-wrap">
+                  <span class="stat-num" id="dailyHydroGen">3.42</span>
+                  <span class="stat-unit">GWh</span>
+                </div>
+                <span class="stat-label" data-i18n="kpiDailyHydro">Daily Hydro Generation</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap icon-emerald">
+                <i class="fa-solid fa-industry"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-val-wrap">
+                  <span class="stat-num" id="activeStationsCount">5</span>
+                  <span class="stat-unit">Plants</span>
+                </div>
+                <span class="stat-label" data-i18n="kpiStations">Hydro Power Stations</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap icon-gold">
+                <i class="fa-solid fa-gauge-high"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-val-wrap">
+                  <span class="stat-num" id="annualTotalGen">1,124.8</span>
+                  <span class="stat-unit">GWh</span>
+                </div>
+                <span class="stat-label" data-i18n="kpiAnnual">Cumulative 2026 Energy Gen</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap icon-purple">
+                <i class="fa-solid fa-tower-broadcast"></i>
+              </div>
+              <div class="stat-info">
+                <div class="stat-val-wrap">
+                  <span class="stat-num">98.7</span>
+                  <span class="stat-unit">%</span>
+                </div>
+                <span class="stat-label" data-i18n="kpiAvail">Grid Availability Factor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORPORATE IDENTITY: VISION, MISSION, CORE VALUES & OVERVIEW -->
+    <section class="corporate-identity-section" id="about-egl">
+      <div class="container">
+        <!-- Top Row: Vision, Mission, Core Values -->
+        <div class="vmc-grid">
+          <div class="vmc-card vmc-vision">
+            <div class="vmc-icon"><i class="fa-solid fa-eye"></i></div>
+            <h3 class="vmc-title" data-i18n="visionTitle">VISION</h3>
+            <p class="vmc-lead" data-i18n="visionText">ENRICH LIFE THROUGH POWER</p>
+          </div>
+
+          <div class="vmc-card vmc-mission">
+            <div class="vmc-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3 class="vmc-title" data-i18n="missionTitle">MISSION</h3>
+            <p class="vmc-text" data-i18n="missionText">
+              TO DEVELOP AND MAINTAIN AN EFFICIENT, COORDINATED, AND ECONOMICAL SYSTEM OF ELECTRICITY SUPPLY TO THE
+              WHOLE OF SRI LANKA, WHILE ADHERING TO OUR CORE VALUES.
+            </p>
+          </div>
+
+          <div class="vmc-card vmc-values">
+            <div class="vmc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="vmc-title" data-i18n="valuesTitle">CORE VALUES</h3>
+            <ul class="vmc-list">
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val1">QUALITY</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val2">SERVICE TO THE NATION</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val3">EFFICIENCY AND EFFECTIVENESS</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val4">SAFETY</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val5">PROFESSIONALISM</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val6">SUSTAINABILITY</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="val7">COMMITMENT</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Row: EGL & Samanala Complex Overview -->
+        <div class="overview-cards-grid">
+          <div class="overview-card overview-egl">
+            <div class="overview-card-head">
+              <span class="overview-badge"><i class="fa-solid fa-building-columns"></i> <span data-i18n="eglBadge">State-Owned Utility</span></span>
+              <h3 data-i18n="eglTitle">Electricity Generation Lanka (Pvt) Ltd</h3>
+            </div>
+            <p>
+              Electricity Generation Lanka (Private) Limited (EGL) is a 100% state-owned public utility company
+              responsible for operating and maintaining Sri Lanka's state-owned power generation assets. Incorporated
+              under the Companies Act, No. 07 of 2007 pursuant to the Sri Lanka Electricity Act, No. 36 of 2024 (as
+              amended), EGL officially commenced operations on 9 March 2026 following the unbundling and dissolution of
+              the former Ceylon Electricity Board.
+            </p>
+            <p>
+              As one of the six successor entities created during Sri Lanka's power sector restructuring, EGL oversees
+              the state's primary power generation portfolio, including the Mahaweli, Laxapana, and Samanala hydropower
+              complexes, thermal power plants, and state-owned renewable installations such as wind farms. Operating as
+              an unbundled wholesale generator, the company sells electrical energy into the national grid under Power
+              Purchase Agreements (PPAs) and system dispatch protocols coordinated by the National System Operator (Pvt)
+              Ltd, working alongside the newly separated transmission (NTNSP) and distribution (Electricity Distribution
+              Lanka (Pvt) Ltd) entities to improve operational efficiency and transparency across the sector.
+            </p>
+          </div>
+
+          <div class="overview-card overview-samanala">
+            <div class="overview-card-head">
+              <span class="overview-badge badge-green"><i class="fa-solid fa-water"></i> Hydro Generation
+                Division</span>
+              <h3>Samanala Complex</h3>
+            </div>
+            <p>
+              As one of the three principal hydropower complexes under Electricity Generation Lanka (Private) Limited
+              (EGL), the Samanala Hydropower Complex is a vital contributor to Sri Lanka's sustainable energy landscape.
+              Operating across five major hydroelectric facilities—Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala,
+              and Udawalawa Power Stations—the complex boasts a combined installed capacity of 327.95 MW.
+            </p>
+            <p>
+              Generating an average of 1,046 GWh of clean electricity annually, the complex meets roughly 6% of the
+              nation's total annual power demand while supporting essential downstream irrigation and agricultural
+              systems. Directed and administered from its headquarters in Ratnapura under the leadership of the Director
+              (Samanala Complex), our team is dedicated to delivering reliable, efficient, and environmentally
+              responsible power to the national grid.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TELEMETRY & DAILY STATISTICS SECTION -->
+    <section class="telemetry-section" id="telemetry">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title" style="font-weight: 800;"><span data-i18n="telemetrySub">DAILY STATISTICS &amp;
+              DISPATCH DASHBOARD</span></h2>
+          <p class="section-desc" data-i18n="telemetryDesc">Daily generation metrics and supervisory dispatch status
+            across Samanalawewa, Kukule Ganga, Uma Oya, Inginiyagala, and Udawalawa power stations.</p>
+        </div>
+
+        <!-- Live Machine Status Matrix -->
+        <div class="telemetry-box">
+          <div class="box-header">
+            <div class="box-title-wrap">
+              <i class="fa-solid fa-microchip header-icon"></i>
+              <div>
+                <h3 data-i18n="unitStatusTitle">Hydro Power Stations — Generator Unit Status</h3>
+                <span class="status-timestamp"><i class="fa-regular fa-clock"></i> <span data-i18n="lastSync">Last
+                    Synchronized: </span><span id="telemetryTime">Live Now</span><span data-i18n="autoRefresh">
+                    (Auto-refresh active)</span>
+                  <span class="telemetry-date-pill" id="telemetryDatePill"><i class="fa-regular fa-calendar-check"></i>
+                    <span data-i18n="dataDateLabel">Record Date:</span> <strong
+                      id="telemetryDataDate">2026-12-16</strong></span>
+                </span>
+              </div>
+            </div>
+            <div class="legend-pills">
+              <span class="legend-pill pill-running"><span class="dot"></span> <span data-i18n="legendRun">Running
+                  (R)</span></span>
+              <span class="legend-pill pill-standby"><span class="dot"></span> <span data-i18n="legendStby">Standby /
+                  Standstill (S)</span></span>
+              <span class="legend-pill pill-planned"><span class="dot"></span> <span data-i18n="legendPlnd">Planned
+                  Outage
+                  (PO)</span></span>
+              <span class="legend-pill pill-forced"><span class="dot"></span> <span data-i18n="legendForc">Forced Outage
+                  (FO)</span></span>
+            </div>
+          </div>
+
+          <div class="box-body">
+            <div class="table-responsive">
+              <table class="telemetry-table" id="unitStatusTable">
+                <thead>
+                  <tr>
+                    <th data-i18n="colStation">Power Station</th>
+                    <th data-i18n="colCapacity">Capacity</th>
+                    <th data-i18n="colUnit1">Unit 01</th>
+                    <th data-i18n="colUnit2">Unit 02</th>
+                    <th data-i18n="colUnit3">Unit 03 / 04</th>
+                    <th data-i18n="colDispatch">Current Dispatch</th>
+                  </tr>
+                </thead>
+                <tbody id="unitStatusTbody">
+                  <!-- Dynamically generated via app.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Summary Matrix Charts -->
+            <div class="telemetry-charts-row">
+              <div class="chart-col">
+                <div class="chart-card">
+                  <div class="card-head">
+                    <h4><i class="fa-solid fa-chart-pie"></i> <span data-i18n="chartShareTitle">Hydro Unit Operating
+                        Status Share</span></h4>
+                    <span class="chip-badge">13 Total Units</span>
+                  </div>
+                  <div class="chart-wrap-donut">
+                    <canvas id="hydroStatusPieChart"></canvas>
+                  </div>
+                  <div class="chart-stats-list" id="pieChartLegend">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-col">
+                <div class="chart-card">
+                  <div class="card-head">
+                    <h4><i class="fa-solid fa-chart-column"></i> <span data-i18n="plantDispatchTitle">Station Dispatch
+                        Output (MW)</span></h4>
+                    <span class="chip-badge badge-green">327.25 MW Installed</span>
+                  </div>
+                  <div class="wind-telemetry-visual">
+                    <div class="wind-metrics">
+                      <div class="metric-item">
+                        <span class="m-val" id="complexDispatchMw">231.0 MW</span>
+                        <span class="m-lbl" data-i18n="totalDispatchLbl">Active Dispatch</span>
+                      </div>
+                      <div class="metric-item">
+                        <span class="m-val" id="complexRunUnits">9</span>
+                        <span class="m-lbl" data-i18n="runningUnitsLbl">Running Units</span>
+                      </div>
+                      <div class="metric-item">
+                        <span class="m-val" id="complexStandbyUnits">3</span>
+                        <span class="m-lbl" data-i18n="standbyUnitsLbl">Standby Units</span>
+                      </div>
+                      <div class="metric-item">
+                        <span class="m-val" id="complexGridFreq">50.00 Hz</span>
+                        <span class="m-lbl" data-i18n="gridFreqLbl">Grid Frequency</span>
+                      </div>
+                    </div>
+                    <div class="chart-wrap-bar">
+                      <canvas id="stationDispatchBarChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hydro Energy Generation Table (2026 Daily & Annual) -->
+        <div class="gen-table-box">
+          <div class="box-header box-header-accent">
+            <div class="box-title-wrap">
+              <i class="fa-solid fa-bolt-lightning header-icon"></i>
+              <div>
+                <h3 data-i18n="genBreakdownTitle">Samanala Complex — Daily Statistics & Generation Breakdown (GWh)</h3>
+                <span class="status-timestamp"><span data-i18n="genBreakdownSub">Cumulative values for Fiscal Year
+                    2026</span> • <span class="gen-date-badge"><i class="fa-regular fa-calendar-days"></i> <span
+                      data-i18n="dataDateLabel">Data Date:</span> <strong
+                      id="genTableDataDate">2026-12-16</strong></span></span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-glass" onclick="refreshGenerationData()"><i
+                class="fa-solid fa-arrows-rotate"></i> <span data-i18n="refreshBtn">Refresh Data</span></button>
+          </div>
+          <div class="table-responsive">
+            <table class="gen-data-table" id="genBreakdownTable">
+              <thead>
+                <tr>
+                  <th style="text-align:left;" data-i18n="colMetric">Metric / Parameter</th>
+                  <th>Samanalawewa</th>
+                  <th>Kukule Ganga</th>
+                  <th>Uma Oya</th>
+                  <th>Inginiyagala</th>
+                  <th>Udawalawa</th>
+                  <th class="col-total" data-i18n="colTotal">Complex Total</th>
+                </tr>
+              </thead>
+              <tbody id="genBreakdownTbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVOIR ACTIVE STORAGE & WATER LEVELS SECTION -->
+    <section class="reservoir-section" id="reservoirs">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title" data-i18n="resTitle">Reservoir Water Levels &amp; Storage</h2>
+          <p class="section-desc"><span data-i18n="resDesc">Daily water levels in Meters Above Mean Sea Level (MSL) and
+              percentage active storage capacity across Samanala Complex catchments logged at 06:00 hrs daily.</span>
+            <span class="res-date-badge"><i class="fa-regular fa-calendar-check"></i> <span data-i18n="resLogDate">Daily
+                Log Date:</span> <strong id="resDataDate">2026-12-16</strong></span>
+          </p>
+        </div>
+
+        <div class="reservoirs-grid">
+          <!-- Samanalawewa Reservoir -->
+          <div class="reservoir-card">
+            <div class="res-card-top">
+              <div class="res-card-header">
+                <div class="res-badge"><i class="fa-solid fa-droplet"></i> <span data-i18n="smwResTitle">Samanalawewa
+                    Reservoir</span></div>
+                <span class="res-role-pill"><i class="fa-solid fa-bolt"></i> <span data-i18n="smwRole">Major Peaking
+                    Storage</span></span>
+              </div>
+              <span class="res-fsl"><span data-i18n="resFsl">Full Supply Level (FSL)</span>: 460.00 m MSL</span>
+            </div>
+            <div class="res-gauges">
+              <div class="gauge-donut">
+                <canvas id="resChartSamanalawewa" width="130" height="130"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-pct" id="smwPctText">84.2%</span>
+                  <span class="gauge-lbl" data-i18n="resCapacityLbl">Capacity</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resCurLevel">Current Level:</span>
+                  <span class="val highlight-val" id="smwLevelVal">455.80 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resMinLevel">Min Operating Level:</span>
+                  <span class="val" id="smwMinVal">424.00 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resStorage">Active Storage:</span>
+                  <span class="val" id="smwStorageVal">183.5 MCM</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resInflow">Inflow Rate:</span>
+                  <span class="val text-green" id="smwInflowVal">+22.4 m³/s</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress-track">
+              <div class="water-progress-bar bar-maroon" id="smwProgressBar" style="width: 84.2%;"></div>
+            </div>
+          </div>
+
+          <!-- Kukule Ganga Pond -->
+          <div class="reservoir-card">
+            <div class="res-card-top">
+              <div class="res-card-header">
+                <div class="res-badge res-badge-blue"><i class="fa-solid fa-droplet"></i> <span
+                    data-i18n="kukResTitle">Kukule Ganga Pondage</span></div>
+                <span class="res-role-pill pill-blue"><i class="fa-solid fa-water"></i> <span
+                    data-i18n="kukRole">Run-of-River Intake</span></span>
+              </div>
+              <span class="res-fsl"><span data-i18n="resFsl">Full Supply Level (FSL)</span>: 206.00 m MSL</span>
+            </div>
+            <div class="res-gauges">
+              <div class="gauge-donut">
+                <canvas id="resChartKukule" width="130" height="130"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-pct" id="kukPctText">91.5%</span>
+                  <span class="gauge-lbl" data-i18n="resCapacityLbl">Capacity</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resCurLevel">Current Level:</span>
+                  <span class="val highlight-val" id="kukLevelVal">205.65 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resMinLevel">Min Operating Level:</span>
+                  <span class="val" id="kukMinVal">202.00 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resStorage">Active Storage:</span>
+                  <span class="val" id="kukStorageVal">1.46 MCM</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resInflow">Inflow Rate:</span>
+                  <span class="val text-green" id="kukInflowVal">+34.8 m³/s</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress-track">
+              <div class="water-progress-bar bar-blue" id="kukProgressBar" style="width: 91.5%;"></div>
+            </div>
+          </div>
+
+          <!-- Uma Oya (Dyraaba & Puhulpola) -->
+          <div class="reservoir-card">
+            <div class="res-card-top">
+              <div class="res-card-header">
+                <div class="res-badge res-badge-emerald"><i class="fa-solid fa-droplet"></i> <span
+                    data-i18n="umaResTitle">Dyraaba Reservoir (Uma Oya)</span></div>
+                <span class="res-role-pill pill-emerald"><i class="fa-solid fa-mountain"></i> <span
+                    data-i18n="umaRole">High-Head Transfer</span></span>
+              </div>
+              <span class="res-fsl"><span data-i18n="resFsl">Full Supply Level (FSL)</span>: 1175.00 m MSL</span>
+            </div>
+            <div class="res-gauges">
+              <div class="gauge-donut">
+                <canvas id="resChartUma" width="130" height="130"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-pct" id="umaPctText">78.0%</span>
+                  <span class="gauge-lbl" data-i18n="resCapacityLbl">Capacity</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resCurLevel">Current Level:</span>
+                  <span class="val highlight-val" id="umaLevelVal">1171.40 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resMinLevel">Min Operating Level:</span>
+                  <span class="val" id="umaMinVal">1155.00 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resStorage">Active Storage:</span>
+                  <span class="val" id="umaStorageVal">6.63 MCM</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resInflow">Inflow Rate:</span>
+                  <span class="val text-green" id="umaInflowVal">+14.2 m³/s</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress-track">
+              <div class="water-progress-bar bar-emerald" id="umaProgressBar" style="width: 78.0%;"></div>
+            </div>
+          </div>
+
+          <!-- Senanayake Samudraya (Inginiyagala) -->
+          <div class="reservoir-card">
+            <div class="res-card-top">
+              <div class="res-card-header">
+                <div class="res-badge"><i class="fa-solid fa-droplet"></i> <span data-i18n="ingResTitle">Senanayake
+                    Samudraya</span></div>
+                <span class="res-role-pill pill-amber"><i class="fa-solid fa-seedling"></i> <span
+                    data-i18n="ingRole">Gal Oya Multi-Purpose</span></span>
+              </div>
+              <span class="res-fsl"><span data-i18n="resFsl">Full Supply Level (FSL)</span>: 79.25 m MSL</span>
+            </div>
+            <div class="res-gauges">
+              <div class="gauge-donut">
+                <canvas id="resChartInginiyagala" width="130" height="130"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-pct" id="ingPctText">68.5%</span>
+                  <span class="gauge-lbl" data-i18n="resCapacityLbl">Capacity</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resCurLevel">Current Level:</span>
+                  <span class="val highlight-val" id="ingLevelVal">75.40 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resMinLevel">Min Operating Level:</span>
+                  <span class="val" id="ingMinVal">67.00 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resStorage">Active Storage:</span>
+                  <span class="val" id="ingStorageVal">650.8 MCM</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resInflow">Inflow Rate:</span>
+                  <span class="val text-green" id="ingInflowVal">+19.5 m³/s</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress-track">
+              <div class="water-progress-bar bar-sky" id="ingProgressBar" style="width: 68.5%;"></div>
+            </div>
+          </div>
+
+          <!-- Udawalawa Reservoir -->
+          <div class="reservoir-card">
+            <div class="res-card-top">
+              <div class="res-card-header">
+                <div class="res-badge res-badge-emerald"><i class="fa-solid fa-droplet"></i> <span
+                    data-i18n="udaResTitle">Udawalawa Reservoir</span></div>
+                <span class="res-role-pill pill-emerald"><i class="fa-solid fa-arrows-turn-to-dots"></i> <span
+                    data-i18n="udaRole">Walawe Basin Regulator</span></span>
+              </div>
+              <span class="res-fsl"><span data-i18n="resFsl">Full Supply Level (FSL)</span>: 88.40 m MSL</span>
+            </div>
+            <div class="res-gauges">
+              <div class="gauge-donut">
+                <canvas id="resChartUdawalawa" width="130" height="130"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-pct" id="udaPctText">72.4%</span>
+                  <span class="gauge-lbl" data-i18n="resCapacityLbl">Capacity</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resCurLevel">Current Level:</span>
+                  <span class="val highlight-val" id="udaLevelVal">85.10 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resMinLevel">Min Operating Level:</span>
+                  <span class="val" id="udaMinVal">76.00 m MSL</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resStorage">Active Storage:</span>
+                  <span class="val" id="udaStorageVal">194.0 MCM</span>
+                </div>
+                <div class="data-row">
+                  <span class="lbl" data-i18n="resInflow">Inflow Rate:</span>
+                  <span class="val text-green" id="udaInflowVal">+16.1 m³/s</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress-track">
+              <div class="water-progress-bar bar-green" id="udaProgressBar" style="width: 72.4%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE POWER STATIONS SHOWCASE -->
+    <section class="stations-section" id="stations">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title" data-i18n="statTitle">Samanala Complex Power Stations</h2>
+          <p class="section-desc" data-i18n="statDesc">Five vital hydroelectric power stations spanning Sabaragamuwa,
+            Southern, Uva, and Eastern provinces under Electricity Generation Lanka (Pvt) Ltd.</p>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all" data-i18n="tabAll">All Stations (5)</button>
+            <button class="filter-btn" data-filter="hydro" data-i18n="tabHydro">Major Hydropower</button>
+            <button class="filter-btn" data-filter="cascade" data-i18n="tabCascade">Multi-Purpose & Irrigation</button>
+          </div>
+        </div>
+
+        <!-- Stations Carousel Section (5s Right-to-Left Auto Slider) -->
+        <div class="stations-carousel-container" id="stationsCarouselWrapper">
+          <!-- Prev Arrow Button -->
+          <button class="stations-carousel-arrow btn-prev" id="stationsPrevBtn" aria-label="Previous station"
+            title="Previous Power Station">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <!-- Carousel Viewport -->
+          <div class="stations-carousel-viewport" id="stationsViewport">
+            <div class="stations-grid stations-carousel-track" id="stationsGrid">
+              <!-- Rendered dynamically by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Next Arrow Button -->
+          <button class="stations-carousel-arrow btn-next" id="stationsNextBtn" aria-label="Next station"
+            title="Next Power Station">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Carousel Pagination Controls -->
+        <div class="stations-carousel-controls">
+          <div class="stations-carousel-dots" id="stationsDots">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="stations-autoplay-indicator" title="Auto-slide every 5 seconds">
+            <div class="stations-autoplay-progress" id="stationsAutoplayProgress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div> <!-- /#homeViewContainer -->
+
+  <!-- DEDICATED IN-PAGE STATION DETAILS VIEW -->
+  <main class="station-view-section" id="stationViewContainer" style="display: none;">
+    <div class="container">
+
+      <!-- Top Navigation Bar (Breadcrumb & Back Button) -->
+      <div class="station-top-nav-bar">
+        <nav class="station-breadcrumb">
+          <a href="#home" onclick="showHomeView('#hero'); return false;"><i class="fa-solid fa-house"></i> <span
+              data-i18n="navHome">HOME</span></a>
+          <span class="sep">/</span>
+          <a href="#stations" onclick="showHomeView('#stations'); return false;"><span data-i18n="navStations">POWER
+              STATIONS</span></a>
+          <span class="sep">/</span>
+          <span class="current" id="stationBreadcrumbName">Samanalawewa Power Station</span>
+        </nav>
+        <button class="btn-back-home" onclick="showHomeView('#stations')">
+          <i class="fa-solid fa-arrow-left"></i> <span data-i18n="backToStations">Back to Power Stations</span>
+        </button>
+      </div>
+
+      <!-- Station Detail Container Card -->
+      <article class="station-detail-container">
+
+        <div class="station-detail-header-bar">
+          <div class="station-header-left">
+            <div class="station-header-meta">
+              <span class="station-type-tag" id="stationBadgeCategory">Major Hydro</span>
+              <span class="station-capacity-badge" id="stationBadgeCapacity">120 MW</span>
+            </div>
+            <h1 class="station-detail-heading" id="stationViewHeading">SAMANALAWEWA HYDRO POWER STATION</h1>
+          </div>
+          <div class="station-nav-pills" id="stationViewNavPills">
+            <!-- Dynamic Prev / Next pills rendered by JS -->
+          </div>
+        </div>
+
+        <div class="station-detail-body" id="stationViewContent">
+          <!-- Dynamic Content Rendered by JavaScript -->
+        </div>
+
+      </article>
+
+    </div>
+  </main>
+
+  <!-- DEDICATED IN-PAGE NEWS VIEW -->
+  <main class="news-view-section" id="newsViewContainer" style="display: none;">
+    <!-- News Hero Banner -->
+    <div class="news-hero-banner">
+      <div class="news-banner-inner container">
+        <h1 class="news-banner-title" data-i18n="newsBannerTitle">Latest News</h1>
+        <p class="news-banner-sub" data-i18n="newsBannerSub">Engineering milestones, grid synchronizations, hydrological
+          reports, and community initiatives from the Samanala Hydro Power Complex.</p>
+      </div>
+    </div>
+
+    <div class="news-main-wrapper container" style="width: 100%; max-width: 100%; margin: 40px 0;">
+      <div class="news-cards-grid">
+
+        <!-- News Card 1 -->
+        <article class="news-card">
+          <div class="news-card-img"
+            style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80');">
+            <span class="news-badge" data-i18n="newsBadge1">Grid Milestone</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="newsDate1">November
+                  2026</span></span>
+              <span class="news-tag" data-i18n="newsTag1">Uma Oya 120 MW</span>
+            </div>
+            <h3 class="news-title" data-i18n="newsTitle1">Uma Oya High-Head Pelton Units Achieve Peak Grid Dispatch</h3>
+            <p class="news-excerpt" data-i18n="newsExcerpt1">Operating at a 725-meter hydraulic head, Uma Oya's twin 60
+              MW vertical Pelton turbines continue to supply vital evening peak power to the national transmission
+              network.</p>
+            <div class="news-card-footer">
+              <span class="news-author"><i class="fa-solid fa-user-shield"></i> <span data-i18n="newsAuthor1">Samanala
+                  Operations Desk</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- News Card 2 -->
+        <article class="news-card">
+          <div class="news-card-img"
+            style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80');">
+            <span class="news-badge" data-i18n="newsBadge2">Maintenance & Reliability</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="newsDate2">October
+                  2026</span></span>
+              <span class="news-tag" data-i18n="newsTag2">Samanalawewa PS</span>
+            </div>
+            <h3 class="news-title" data-i18n="newsTitle2">Samanalawewa Completes Annual Francis Turbine Inspection</h3>
+            <p class="news-excerpt" data-i18n="newsExcerpt2">Engineering crews completed preventive maintenance on Unit
+              01 and 132kV switchyard protection relays, maintaining 99% availability ahead of northeast monsoon
+              inflows.</p>
+            <div class="news-card-footer">
+              <span class="news-author"><i class="fa-solid fa-user-shield"></i> <span
+                  data-i18n="newsAuthor2">Maintenance Division</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- News Card 3 -->
+        <article class="news-card">
+          <div class="news-card-img"
+            style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80');">
+            <span class="news-badge" data-i18n="newsBadge3">Public Visits</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="newsDate3">September
+                  2026</span></span>
+              <span class="news-tag" data-i18n="newsTag3">Educational Tours</span>
+            </div>
+            <h3 class="news-title" data-i18n="newsTitle3">Educational Tours Open at Samanalawewa, Kukule, Inginiyagala &
+              Udawalawa</h3>
+            <p class="news-excerpt" data-i18n="newsExcerpt3">Universities, technical colleges, and schools can submit
+              official visit requests 3–4 days in advance. Note: Uma Oya station visits remain temporarily restricted
+              for maintenance.</p>
+            <div class="news-card-footer">
+              <span class="news-author"><i class="fa-solid fa-user-shield"></i> <span data-i18n="newsAuthor3">DGM Office
+                  Ratnapura</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- News Card 4 -->
+        <article class="news-card">
+          <div class="news-card-img"
+            style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80');">
+            <span class="news-badge" data-i18n="newsBadge4">Watershed Conservation</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="newsDate4">August
+                  2026</span></span>
+              <span class="news-tag" data-i18n="newsTag4">Walawe & Gal Oya</span>
+            </div>
+            <h3 class="news-title" data-i18n="newsTitle4">Integrated Water Management Supports Downstream Agriculture
+            </h3>
+            <p class="news-excerpt" data-i18n="newsExcerpt4">Coordinated releases from Inginiyagala (Senanayake
+              Samudraya) and Udawalawa reservoirs ensured uninterrupted Yala season irrigation alongside steady hydro
+              power generation.</p>
+            <div class="news-card-footer">
+              <span class="news-author"><i class="fa-solid fa-user-shield"></i> <span data-i18n="newsAuthor4">Hydrology
+                  & CSR Unit</span></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- DEDICATED IN-PAGE VISIT US VIEW -->
+  <main class="visit-view-section" id="visitUsViewContainer" style="display: none;">
+    <!-- Visit Hero Banner -->
+    <div class="visit-hero-banner">
+      <div class="visit-banner-inner container">
+        <h1 class="visit-banner-title" data-i18n="visitBannerTitle">Power Station Visits</h1>
+        <p class="visit-banner-sub" data-i18n="visitBannerSub">Educational and technical observation tours across
+          Samanalawewa, Kukule Ganga (Dam visits only), Inginiyagala, and Udawalawa power stations.</p>
+      </div>
+    </div>
+
+    <div class="visit-main-wrapper container" style="width: 100%; max-width: 100%; margin: 40px 0;">
+
+      <h2 class="visit-section-title" data-i18n="visitDestTitle"><i class="fa-solid fa-location-dot"
+          style="color:var(--egl-maroon);"></i> Available Stations for Educational Visits</h2>
+
+      <div class="visit-destinations-grid">
+
+        <!-- Destination 1 -->
+        <div class="visit-dest-card">
+          <div class="visit-dest-img"
+            style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge" data-i18n="destBadge1">Sabaragamuwa • Belihuloya</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title" data-i18n="destTitle1">Samanalawewa Power Station & Dam</h3>
+            <p class="dest-desc" data-i18n="destDesc1">Explore the 100m rockfill dam across the Walawe Ganga and the 120
+              MW powerhouse complex nestled in the scenic Belihuloya valley.</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong data-i18n="destHoursLbl">Visiting Hours:</strong> <span
+                  data-i18n="destHours1">8:30 AM – 4:00 PM</span></li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong data-i18n="destLocLbl">Location:</strong>
+                <span data-i18n="destLoc1">Belihuloya / Balangoda</span>
+              </li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong data-i18n="destAccLbl">Access:</strong> <span
+                  data-i18n="destAcc1">Prior Approval (3–4 Days Advance)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Destination 2 -->
+        <div class="visit-dest-card">
+          <div class="visit-dest-img"
+            style="background-image: url('https://images.unsplash.com/photo-1541888946425-d0fbb180c5f5?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge" data-i18n="destBadge2">Kalutara / Ratnapura • Kalawana</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title" data-i18n="destTitle2">Kukule Ganga (Dam Visits Only)</h3>
+            <p class="dest-desc" data-i18n="destDesc2">Observe the concrete gravity diversion dam, spillway gates, and
+              intake structure on the Kukule Ganga. Note: Underground powerhouse access is restricted; dam visits only.
+            </p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong data-i18n="destHoursLbl">Visiting Hours:</strong> <span
+                  data-i18n="destHours2">8:30 AM – 4:00 PM</span></li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong data-i18n="destLocLbl">Location:</strong>
+                <span data-i18n="destLoc2">Molkawa / Kalawana</span>
+              </li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong data-i18n="destAccLbl">Access:</strong> <span
+                  data-i18n="destAcc2">Dam Observation Only • Prior Clearance</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Destination 3 -->
+        <div class="visit-dest-card">
+          <div class="visit-dest-img"
+            style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge" data-i18n="destBadge3">Eastern Province • Ampara</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title" data-i18n="destTitle3">Inginiyagala Power Station (Gal Oya)</h3>
+            <p class="dest-desc" data-i18n="destDesc3">Visit Sri Lanka's historic multi-purpose hydro station at
+              Senanayake Samudraya, supporting both power generation and Gal Oya irrigation.</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong data-i18n="destHoursLbl">Visiting Hours:</strong> <span
+                  data-i18n="destHours3">8:30 AM – 4:00 PM</span></li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong data-i18n="destLocLbl">Location:</strong>
+                <span data-i18n="destLoc3">Inginiyagala, Ampara</span>
+              </li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong data-i18n="destAccLbl">Access:</strong> <span
+                  data-i18n="destAcc3">Official Letterhead Request Required</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Destination 4 -->
+        <div class="visit-dest-card">
+          <div class="visit-dest-img"
+            style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge" data-i18n="destBadge4">Walawe Basin • Udawalawa</span>
+          </div>
+          <div class="visit-dest-body">
+            <h3 class="dest-title" data-i18n="destTitle4">Udawalawa Power Station</h3>
+            <p class="dest-desc" data-i18n="destDesc4">Inspect the downstream irrigation-integrated hydro station
+              located adjacent to the Udawalawa reservoir bund. (Note: Uma Oya visits are currently unavailable due to
+              maintenance.)</p>
+            <ul class="dest-meta-list">
+              <li><i class="fa-solid fa-clock"></i> <strong data-i18n="destHoursLbl">Visiting Hours:</strong> <span
+                  data-i18n="destHours4">8:30 AM – 4:00 PM</span></li>
+              <li><i class="fa-solid fa-location-crosshairs"></i> <strong data-i18n="destLocLbl">Location:</strong>
+                <span data-i18n="destLoc4">Udawalawa, Ratnapura</span>
+              </li>
+              <li><i class="fa-solid fa-circle-info"></i> <strong data-i18n="destAccLbl">Access:</strong> <span
+                  data-i18n="destAcc4">Prior Clearance Required</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Guidelines Box -->
+      <div class="visit-guidelines-box">
+        <h3 class="guidelines-title" data-i18n="guidelinesTitle"><i class="fa-solid fa-clipboard-check"
+            style="color:var(--egl-green);"></i> Visitor Application Guidelines & Booking Rules</h3>
+        <p data-i18n="guidelinesSub" style="color:#64748b; font-size:0.95rem;">To schedule a visit to Samanalawewa,
+          Kukule Ganga (Dam), Inginiyagala, or Udawalawa, please follow the official booking procedure:</p>
+
+        <div class="guidelines-steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4 data-i18n="step1Title">Advance Booking (3–4 Days)</h4>
+            <p data-i18n="step1Desc">Submit your visit request at least 3 to 4 days prior to the planned tour date.
+              Visiting hours are strictly 8:30 AM to 4:00 PM.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4 data-i18n="step2Title">Official Letterhead (PDF)</h4>
+            <p data-i18n="step2Desc">Attach an official request letter in PDF format on your organization's letterhead
+              listing participant details (NIC/names) and vehicle numbers.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4 data-i18n="step3Title">Security Clearance & Tour</h4>
+            <p data-i18n="step3Desc">Upon approval from the DGM Office (Ratnapura), present valid IDs at the station
+              security gate for your guided tour.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- DEDICATED IN-PAGE CONTACT US VIEW -->
+  <main class="contact-view-section" id="contactViewContainer" style="display: none;">
+    <!-- Contact Hero Banner -->
+    <div class="contact-hero-banner">
+      <div class="contact-banner-inner">
+        <h1 class="contact-banner-title" data-i18n="contactBannerTitle">Contact us</h1>
+      </div>
+    </div>
+
+    <div class="contact-main-wrapper">
+
+      <!-- Administration Office Section -->
+      <div class="contact-admin-office-section">
+        <h2 class="admin-office-title" data-i18n="adminOfficeTitle">Administration Office</h2>
+        <div class="admin-office-subtitle" data-i18n="adminOfficeSub">Office of Deputy General Manager (Samanala
+          Complex)</div>
+        <div class="admin-office-address">
+          <p data-i18n="adminOfficeLine1">Samanala Hydro Power Complex, Electricity Generation Lanka (Pvt) Ltd,</p>
+          <p data-i18n="adminOfficeLine2">No: 158/5, New Town, Ratnapura,</p>
+          <p data-i18n="adminOfficeLine3">Sri Lanka</p>
+        </div>
+        <div class="admin-office-contacts">
+          <div class="admin-contact-row">
+            <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a>
+            <span class="sep">|</span>
+            <a href="mailto:dgm.dgmsc@ceb.lk">dgm.dgmsc@ceb.lk</a>
+          </div>
+          <div class="admin-contact-row">
+            <a href="tel:+94452225002">+94 45 222 5002</a>
+            <span class="sep">|</span>
+            <a href="tel:+94452225003">+94 45 222 5003</a>
+            <span class="sep">|</span>
+            <span>Fax: +94 45 222 5005</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Stations Strip -->
+      <div class="contact-stations-strip">
+
+        <!-- Column 1 (Left Shaded Panel) -->
+        <div class="contact-col-panel col-shaded">
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStSMW">Samanalawewa Power Station</h3>
+            <p class="contact-station-addr">Electricity Generation Lanka (Pvt) Ltd, Belihuloya, Balangoda.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94452280025">+94 45 228 0025</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a></p>
+          </div>
+
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStUDA">Udawalawa Power Station</h3>
+            <p class="contact-station-addr">Electricity Generation Lanka (Pvt) Ltd, Udawalawa.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94472233210">+94 47 223 3210</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a></p>
+          </div>
+        </div>
+
+        <!-- Column 2 (Middle White Panel) -->
+        <div class="contact-col-panel col-white">
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStKUK">Kukule Ganga Power Station</h3>
+            <p class="contact-station-addr">Electricity Generation Lanka (Pvt) Ltd, Molkawa, Kalawana.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94342249300">+94 34 224 9300</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a></p>
+          </div>
+
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStING">Inginiyagala Power Station</h3>
+            <p class="contact-station-addr">Electricity Generation Lanka (Pvt) Ltd, Inginiyagala, Ampara.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94632242050">+94 63 224 2050</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a></p>
+          </div>
+        </div>
+
+        <!-- Column 3 (Right Shaded Panel) -->
+        <div class="contact-col-panel col-shaded">
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStUMA">Uma Oya Power Station</h3>
+            <p class="contact-station-addr">Electricity Generation Lanka (Pvt) Ltd, Karandagolla, Ella.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94452225002">+94 45 222 5002</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@egl.lk">dgm.dgmsc@egl.lk</a></p>
+          </div>
+
+          <div class="contact-station-item">
+            <h3 class="contact-station-name" data-i18n="contactStDGM">DGM Office — Ratnapura</h3>
+            <p class="contact-station-addr">No: 158/5, New Town, Ratnapura, Sri Lanka.</p>
+            <p class="contact-station-phone">Tel: <a href="tel:+94452225002">+94 45 222 5002-3</a></p>
+            <p class="contact-station-email">E-mail: <a href="mailto:dgm.dgmsc@ceb.lk">dgm.dgmsc@ceb.lk</a></p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STATION DETAILS MODAL (Fallback / Quick Inspection) -->
+  <div class="station-modal-overlay" id="stationModal">
+    <div class="station-modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <div class="modal-content-wrap" id="modalDynamicContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER & CONTACT -->
+  <footer class="main-footer" id="contact">
+    <div class="container footer-top">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="images/EGL-NEW.png?v=2" alt="EGL Logo">
+          <span data-i18n="brandSubtitle">SAMANALA COMPLEX</span>
+        </div>
+        <p data-i18n="footerAbout">
+          A key hydro-generation division under Electricity Generation Lanka (Pvt) Ltd (EGL). Operating Samanalawewa,
+          Kukule Ganga, Uma Oya, Inginiyagala, and Udawalawa power stations to deliver clean, reliable electricity
+          across Sri Lanka.
+        </p>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-building"></i>
+            <div>
+              <strong data-i18n="cHqLbl">Headquarters:</strong>
+              <span data-i18n="cHqVal">No: 158/5, New Town, Ratnapura, Sri Lanka</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong data-i18n="cPhoneLbl">Hotlines:</strong>
+              <span>+94 45 222 5002 / +94 45 222 5003</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong data-i18n="cEmailLbl">Email:</strong>
+              <span>dgm.dgmsc@egl.lk / dgm.dgmsc@ceb.lk</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-tower-cell"></i>
+            <div>
+              <strong data-i18n="cDeskLbl">Fax & Dispatch:</strong>
+              <span>Fax: +94 45 222 5005 (Ratnapura Complex)</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="#" class="soc-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="soc-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="soc-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="soc-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="navStations">Power Stations</h4>
+        <ul class="footer-links">
+          <li><a href="#station/SMW" onclick="openStationPage('SMW'); return false;">Samanalawewa (120 MW)</a></li>
+          <li><a href="#station/KUK" onclick="openStationPage('KUK'); return false;">Kukule Ganga (70 MW)</a></li>
+          <li><a href="#station/UMA" onclick="openStationPage('UMA'); return false;">Uma Oya (120 MW)</a></li>
+          <li><a href="#station/ING" onclick="openStationPage('ING'); return false;">Inginiyagala (11.25 MW)</a></li>
+          <li><a href="#station/UDA" onclick="openStationPage('UDA'); return false;">Udawalawa (6 MW)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Operations &amp; Portal</h4>
+        <ul class="footer-links">
+          <li><a href="about.html" data-i18n="navAbout">About Us</a></li>
+          <li><a href="#telemetry" data-i18n="topTelemetry">Daily Statistics &amp; SCADA</a></li>
+          <li><a href="#reservoirs" data-i18n="resTitle">Reservoir Levels &amp; Inflows</a></li>
+          <li><a href="news.html" data-i18n="navNews">Latest News</a></li>
+          <li><a href="visit-us.html" data-i18n="navVisitUs">Power Station Visits</a></li>
+          <li><a href="contact.html" data-i18n="navContacts">DGM Office Contacts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="partnersHead">Sector Ecosystem</h4>
+        <ul class="footer-links">
+          <li><a href="https://energymin.gov.lk" target="_blank">Ministry of Energy</a></li>
+          <li><a href="https://egl.lk" target="_blank">Electricity Generation Lanka (EGL)</a></li>
+          <li><a href="https://ntnsp.lk" target="_blank">National Transmission (NTNSP)</a></li>
+          <li><a href="https://nso.lk" target="_blank">National System Operator (NSO)</a></li>
+          <li><a href="https://ceb.lk" target="_blank">Ceylon Electricity Board (CEB)</a></li>
+          <li><a href="https://pucsl.gov.lk" target="_blank">PUCSL Regulator</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="footerCopy">&copy; 2026 Samanala Hydro Power Complex. Electricity Generation Lanka (Pvt) Ltd (EGL)
+          • Sri Lanka. All Rights Reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#">Terms of Use</a>
+          <span class="sep">•</span>
+          <a href="#">Security Disclosure</a>
+          <span class="sep">•</span>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js?v=20261217"></script>
+</body>
+
+</html>
