@@ -440,10 +440,10 @@ const STATIONS_DATA = [
     damType: 'Rockfill Dam with Central Clay Core (100m High, 530m Crest)',
     reservoir: 'Samanalawewa Reservoir (218 MCM Active Storage)',
     annualTargetGwh: '405 GWh',
-    dailyGenGwh: 1.240,
+    dailyGenGwh: 1.900,
     annualGenGwh: 382.500,
-    currentMw: 120.0,
-    statusUnits: ['R', 'R', 'NA'],
+    currentMw: 60.0,
+    statusUnits: ['PO', 'R'],
     img: 'images/Samanalaweva/1.jpg',
     imgCaption: 'Samanalawewa Dam, Reservoir & Belihuloya Valley',
     imgCaptionSi: 'සමනලවැව වේල්ල, ජලාශය හා බෙලිහුල්ඔය නිම්නය',
@@ -523,10 +523,10 @@ const STATIONS_DATA = [
     damType: 'Concrete Gravity Dam (22m High, 110m Crest)',
     reservoir: 'Kukule Ganga Pondage (1.6 MCM)',
     annualTargetGwh: '317 GWh',
-    dailyGenGwh: 0.920,
+    dailyGenGwh: 0.828,
     annualGenGwh: 298.400,
-    currentMw: 70.0,
-    statusUnits: ['R', 'R', 'NA'],
+    currentMw: 0.0,
+    statusUnits: ['PO', 'PO'],
     img: 'images/Kukule/1.jpeg',
     imgCaption: 'Kukule Ganga Concrete Gravity Dam & Spillway',
     imgCaptionSi: 'කුකුළේ ගඟ කොන්ක්‍රීට් වේල්ල හා පිටවාන',
@@ -602,10 +602,10 @@ const STATIONS_DATA = [
     damType: 'Puhulpola RCC Dam & Dyraaba Concrete Arch-Gravity Dam',
     reservoir: 'Puhulpola & Dyraaba Reservoirs (8.5 MCM)',
     annualTargetGwh: '231 GWh',
-    dailyGenGwh: 0.890,
+    dailyGenGwh: 0.000,
     annualGenGwh: 265.200,
-    currentMw: 60.0,
-    statusUnits: ['R', 'S', 'NA'],
+    currentMw: 0.0,
+    statusUnits: ['PO', 'PO'],
     img: 'images/Umaya%20Oya/Umaoya.jpg',
     imgCaption: 'Uma Oya High-Head Mountain Waterway & Uva Escarpment',
     imgCaptionSi: 'උමා ඔය කඳුකර ජල මාර්ගය හා ඌව නිම්නය',
@@ -688,10 +688,10 @@ const STATIONS_DATA = [
     damType: 'Earthfill Dam across Gal Oya (Senanayake Samudraya)',
     reservoir: 'Senanayake Samudraya (950 MCM Total Capacity)',
     annualTargetGwh: '42 GWh',
-    dailyGenGwh: 0.240,
+    dailyGenGwh: 0.000,
     annualGenGwh: 46.800,
-    currentMw: 8.5,
-    statusUnits: ['R', 'R', 'S'],
+    currentMw: 5.6,
+    statusUnits: ['FO', 'FO', 'R', 'R'],
     img: 'images/iginiyagala/1.jpg',
     imgCaption: 'Senanayake Samudraya & Inginiyagala Dam Basin',
     imgCaptionSi: 'සේනානායක සමුද්‍රය හා ඉඟිනියාගල වේල්ල',
@@ -763,10 +763,10 @@ const STATIONS_DATA = [
     damType: 'Earthfill & Concrete Spillway Dam (3.9 km Bund)',
     reservoir: 'Udawalawa Reservoir (268 MCM Active Storage)',
     annualTargetGwh: '18 GWh',
-    dailyGenGwh: 0.130,
+    dailyGenGwh: 0.000,
     annualGenGwh: 31.900,
-    currentMw: 4.0,
-    statusUnits: ['R', 'S', 'NA'],
+    currentMw: 0.0,
+    statusUnits: ['FO', 'FO', 'FO'],
     img: 'images/Udawalava/1.jpeg',
     imgCaption: 'Udawalawa Reservoir & Walawe Downstream Regulator',
     imgCaptionSi: 'උඩවලව ජලාශය හා වලවේ පහළ නියාමකය',
@@ -1463,7 +1463,7 @@ function getUnitChipHtml(status) {
   return `<span class="unit-chip na">—</span>`;
 }
 
-let currentRecordDate = new Date().toISOString().split('T')[0];
+let currentRecordDate = '2026-12-17';
 
 function renderGenerationBreakdownTable() {
   const tbody = document.getElementById('genBreakdownTbody');
@@ -1514,11 +1514,11 @@ let stationBarChartInst = null;
 const reservoirGauges = {};
 
 const RESERVOIR_METRICS_CONFIG = [
-  { key: 'samanalawewareservoir', canvasId: 'resChartSamanalawewa', levelId: 'smwLevelVal', pctId: 'smwPctText', barId: 'smwProgressBar', defaultLvl: 455.80, defaultPct: 84.2, defaultColor: '#8d1c3d' },
-  { key: 'kukulepond', canvasId: 'resChartKukule', levelId: 'kukLevelVal', pctId: 'kukPctText', barId: 'kukProgressBar', defaultLvl: 205.65, defaultPct: 91.5, defaultColor: '#0284c7' },
-  { key: 'dyraabapond', canvasId: 'resChartUma', levelId: 'umaLevelVal', pctId: 'umaPctText', barId: 'umaProgressBar', defaultLvl: 1171.40, defaultPct: 78.0, defaultColor: '#10b981' },
-  { key: 'senanayakesamudraya', canvasId: 'resChartInginiyagala', levelId: 'ingLevelVal', pctId: 'ingPctText', barId: 'ingProgressBar', defaultLvl: 75.40, defaultPct: 68.5, defaultColor: '#0ea5e9' },
-  { key: 'udawalawareservoir', canvasId: 'resChartUdawalawa', levelId: 'udaLevelVal', pctId: 'udaPctText', barId: 'udaProgressBar', defaultLvl: 85.10, defaultPct: 72.4, defaultColor: '#16a34a' }
+  { key: 'samanalawewareservoir', canvasId: 'resChartSamanalawewa', levelId: 'smwLevelVal', pctId: 'smwPctText', barId: 'smwProgressBar', defaultLvl: 458.11, defaultPct: 94.75, defaultColor: '#8d1c3d' },
+  { key: 'kukulepond', canvasId: 'resChartKukule', levelId: 'kukLevelVal', pctId: 'kukPctText', barId: 'kukProgressBar', defaultLvl: 204.82, defaultPct: 32.57, defaultColor: '#0284c7' },
+  { key: 'dyraabapond', canvasId: 'resChartUma', levelId: 'umaLevelVal', pctId: 'umaPctText', barId: 'umaProgressBar', defaultLvl: 975.20, defaultPct: 97.52, defaultColor: '#10b981' },
+  { key: 'senanayakesamudraya', canvasId: 'resChartInginiyagala', levelId: 'ingLevelVal', pctId: 'ingPctText', barId: 'ingProgressBar', defaultLvl: 188.71, defaultPct: 18.87, defaultColor: '#0ea5e9' },
+  { key: 'udawalawareservoir', canvasId: 'resChartUdawalawa', levelId: 'udaLevelVal', pctId: 'udaPctText', barId: 'udaProgressBar', defaultLvl: 88.40, defaultPct: 100.0, defaultColor: '#16a34a' }
 ];
 
 function renderOrUpdateReservoirGauge(canvasId, pct, color) {
@@ -1631,6 +1631,12 @@ function initCharts() {
   }
 
   RESERVOIR_METRICS_CONFIG.forEach(cfg => {
+    const lvlEl = document.getElementById(cfg.levelId);
+    if (lvlEl) lvlEl.textContent = `${cfg.defaultLvl.toFixed(2)} m MSL`;
+    const pctEl = document.getElementById(cfg.pctId);
+    if (pctEl) pctEl.textContent = `${cfg.defaultPct.toFixed(1)}%`;
+    const barEl = document.getElementById(cfg.barId);
+    if (barEl) barEl.style.width = `${cfg.defaultPct}%`;
     renderOrUpdateReservoirGauge(cfg.canvasId, cfg.defaultPct, cfg.defaultColor);
   });
 }
