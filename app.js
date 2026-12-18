@@ -441,7 +441,7 @@ const STATIONS_DATA = [
     annualGenGwh: 382.500,
     currentMw: 120.0,
     statusUnits: ['R', 'R', 'NA'],
-    img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80',
+    img: 'images/Samanalaweva/1.jpg',
     imgCaption: 'Samanalawewa Dam, Reservoir & Belihuloya Valley',
     imgCaptionSi: 'සමනලවැව වේල්ල, ජලාශය හා බෙලිහුල්ඔය නිම්නය',
     imgCaptionTa: 'சமநலவெவ அணை, நீர்த்தேக்கம் & பெலிஹுல்ஓயா பள்ளத்தாக்கு',
@@ -487,22 +487,16 @@ const STATIONS_DATA = [
     ],
     gallery: [
       {
-        img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80',
+        img: 'images/Samanalaweva/1.jpg',
         caption: 'Samanalawewa Reservoir & Upper Walawe Catchment',
         captionSi: 'සමනලවැව ජලාශය හා ඉහළ වලවේ පෝෂක ප්‍රදේශය',
         captionTa: 'சமநலவெவ நீர்த்தேக்கம் மற்றும் மேல் வளவை நீரேந்து பகுதி'
       },
       {
-        img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80',
-        caption: '132kV Grid Substation & Transmission Lines',
-        captionSi: '132kV විදුලි උපපොළ හා සම්ප්‍රේෂණ රැහැන්',
-        captionTa: '132kV துணை மின் நிலையம் மற்றும் மின் கம்பிகள்'
-      },
-      {
-        img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
-        caption: 'Turbine Hall & SCADA Monitoring Operations',
-        captionSi: 'ටර්බයින ශාලාව හා SCADA නිරීක්ෂණ මැදිරිය',
-        captionTa: 'விசையாழி கூடம் மற்றும் SCADA கண்காணிப்பு'
+        img: 'images/Samanalaweva/2.jpg',
+        caption: 'Samanalawewa Powerhouse & Switchyard',
+        captionSi: 'සමනලවැව විදුලි බලාගාරය හා ස්විචිංග් අංගනය',
+        captionTa: 'சமநலவெவ மின் நிலையம் மற்றும் சுவிட்ச்யார்டு'
       }
     ]
   },
@@ -530,7 +524,7 @@ const STATIONS_DATA = [
     annualGenGwh: 298.400,
     currentMw: 70.0,
     statusUnits: ['R', 'R', 'NA'],
-    img: 'https://images.unsplash.com/photo-1541888946425-d0fbb180c5f5?auto=format&fit=crop&w=1200&q=80',
+    img: 'images/Kukule/1.jpeg',
     imgCaption: 'Kukule Ganga Concrete Gravity Dam & Spillway',
     imgCaptionSi: 'කුකුළේ ගඟ කොන්ක්‍රීට් වේල්ල හා පිටවාන',
     imgCaptionTa: 'குகுலே கங்கை கான்கிரீட் அணை மற்றும் கசிவுப்பாதை',
@@ -572,16 +566,16 @@ const STATIONS_DATA = [
     ],
     gallery: [
       {
-        img: 'https://images.unsplash.com/photo-1541888946425-d0fbb180c5f5?auto=format&fit=crop&w=800&q=80',
+        img: 'images/Kukule/1.jpeg',
         caption: 'Kukule Ganga Diversion Dam & Spillway Gates',
         captionSi: 'කුකුළේ ගඟ හැරවුම් වේල්ල හා පිටවාන් දොරටු',
         captionTa: 'குகுலே கங்கை அணை மற்றும் கசிவுப்பாதை வாயில்கள்'
       },
       {
-        img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
-        caption: 'Surrounding Wet Zone Rainforest Catchment',
-        captionSi: 'තෙත් කලාපීය වැසි වනාන්තර ජල පෝෂක ප්‍රදේශය',
-        captionTa: 'சுற்றியுள்ள ஈர வலய மழைக்காடு நீரேந்து பகுதி'
+        img: 'images/Kukule/2.jpg',
+        caption: 'Kukule Ganga Reservoir & Catchment',
+        captionSi: 'කුකුළේ ගඟ ජලාශය හා ජල පෝෂක ප්‍රදේශය',
+        captionTa: 'குகுலே கங்கை நீர்த்தேக்கம் & நீரேந்து பகுதி'
       }
     ]
   },
@@ -609,7 +603,7 @@ const STATIONS_DATA = [
     annualGenGwh: 265.200,
     currentMw: 60.0,
     statusUnits: ['R', 'S', 'NA'],
-    img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+    img: 'images/Umaya%20Oya/Umaoya.jpg',
     imgCaption: 'Uma Oya High-Head Mountain Waterway & Uva Escarpment',
     imgCaptionSi: 'උමා ඔය කඳුකර ජල මාර්ගය හා ඌව නිම්නය',
     imgCaptionTa: 'உமா ஓயா உயர்-தலை மலை நீர்வழி மற்றும் ஊவா பள்ளத்தாக்கு',
@@ -652,16 +646,22 @@ const STATIONS_DATA = [
     ],
     gallery: [
       {
-        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-        caption: 'Highland Catchment & Escarpment around Ella / Karandagolla',
-        captionSi: 'ඇල්ල / කරඳගොල්ල කඳුකර ජල පෝෂක ප්‍රදේශය',
-        captionTa: 'எல்ல / கரந்தகொல்ல மலைப்பகுதி நீரேந்து படுகை'
+        img: 'images/Umaya%20Oya/Umaoya.jpg',
+        caption: 'Uma Oya Hydro Power Complex',
+        captionSi: 'උමා ඔය ජල විදුලි සංකීර්ණය',
+        captionTa: 'உமா ஓயா நீர்மின் வளாகம்'
       },
       {
-        img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
-        caption: 'Grid Interconnection & High Voltage Switchyard',
-        captionSi: 'ජාතික විදුලිබල පද්ධති සම්බන්ධතාවය',
-        captionTa: 'தேசிய மின் கட்டமைப்பு இணைப்பு'
+        img: 'images/Umaya%20Oya/1.jpg',
+        caption: 'Highland Catchment & Reservoir Infrastructure',
+        captionSi: 'කඳුකර ජල පෝෂක හා ජලාශ පද්ධතිය',
+        captionTa: 'மலைப்பகுதி நீரேந்து மற்றும் நீர்த்தேக்க கட்டமைப்பு'
+      },
+      {
+        img: 'images/Umaya%20Oya/2.jpeg',
+        caption: 'Uma Oya Powerhouse & Switchyard',
+        captionSi: 'උමා ඔය බලාගාරය හා ස්විචිංග් අංගනය',
+        captionTa: 'உமா ஓயா மின் நிலையம் மற்றும் சுவிட்ச்யார்டு'
       }
     ]
   },
@@ -689,7 +689,7 @@ const STATIONS_DATA = [
     annualGenGwh: 46.800,
     currentMw: 8.5,
     statusUnits: ['R', 'R', 'S'],
-    img: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80',
+    img: 'images/iginiyagala/1.jpg',
     imgCaption: 'Senanayake Samudraya & Inginiyagala Dam Basin',
     imgCaptionSi: 'සේනානායක සමුද්‍රය හා ඉඟිනියාගල වේල්ල',
     imgCaptionTa: 'சேனாநாயக்க சமுத்திரம் & இங்கினியாகல அணை',
@@ -727,10 +727,16 @@ const STATIONS_DATA = [
     ],
     gallery: [
       {
-        img: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=800&q=80',
-        caption: 'Senanayake Samudraya Reservoir Landscape',
-        captionSi: 'සේනානායක සමුද්‍ර ජලාශ දසුන',
-        captionTa: 'சேனாநாயக்க சமுத்திர நீர்த்தேக்கக் காட்சி'
+        img: 'images/iginiyagala/1.jpg',
+        caption: 'Senanayake Samudraya & Inginiyagala Power Station',
+        captionSi: 'සේනානායක සමුද්‍රය හා ඉඟිනියාගල බලාගාරය',
+        captionTa: 'சேனாநாயக்க சமுத்திரம் & இங்கினியாகல மின் நிலையம்'
+      },
+      {
+        img: 'images/iginiyagala/2.jpg',
+        caption: 'Inginiyagala Dam & Spillway View',
+        captionSi: 'ඉඟිනියාගල වේල්ල හා පිටවාන් දසුන',
+        captionTa: 'இங்கினியாகல அணை மற்றும் கசிவுப்பாதை காட்சி'
       }
     ]
   },
@@ -758,7 +764,7 @@ const STATIONS_DATA = [
     annualGenGwh: 31.900,
     currentMw: 4.0,
     statusUnits: ['R', 'S', 'NA'],
-    img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
+    img: 'images/Udawalava/1.jpeg',
     imgCaption: 'Udawalawa Reservoir & Walawe Downstream Regulator',
     imgCaptionSi: 'උඩවලව ජලාශය හා වලවේ පහළ නියාමකය',
     imgCaptionTa: 'உடவளவை நீர்த்தேக்கம் & வளவை கீழ் ஒழுங்குமுறை',
@@ -794,10 +800,22 @@ const STATIONS_DATA = [
     ],
     gallery: [
       {
-        img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80',
-        caption: 'Udawalawa Reservoir Basin & Surrounding Sanctuary',
-        captionSi: 'උඩවලව ජලාශය හා අවට වනෝද්‍යාන පරිසරය',
-        captionTa: 'உடவளவை நீர்த்தேக்கம் மற்றும் சுற்றியுள்ள சரணாலயம்'
+        img: 'images/Udawalava/1.jpeg',
+        caption: 'Udawalawa Reservoir Basin & Power Station',
+        captionSi: 'උඩවලව ජලාශය හා විදුලි බලාගාරය',
+        captionTa: 'உடவளவை நீர்த்தேக்கம் மற்றும் மின் நிலையம்'
+      },
+      {
+        img: 'images/Udawalava/2.jpeg',
+        caption: 'Udawalawa Dam & Spillway Gates',
+        captionSi: 'උඩවලව වේල්ල හා පිටවාන් දොරටු',
+        captionTa: 'உடவளவை அணை மற்றும் கசிவுப்பாதை வாயில்கள்'
+      },
+      {
+        img: 'images/Udawalava/3.jpeg',
+        caption: 'Udawalawa Powerhouse & Downstream Canal',
+        captionSi: 'උඩවලව බලාගාරය හා පහළ ඇළ මාර්ගය',
+        captionTa: 'உடவளவை மின் நிலையம் மற்றும் கீழ் கால்வாய்'
       }
     ]
   }
@@ -1337,7 +1355,6 @@ function generateStationCardHtml(st) {
     <div class="station-card" data-station-id="${st.id}" onclick="openStationPage('${st.id}')" style="cursor:pointer;">
       <div class="station-img-wrap" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(49, 3, 18, 0.85) 100%), url('${st.img}');">
         <span class="station-type-tag">${stationCat}</span>
-        <span class="station-capacity-badge">${st.capacity}</span>
       </div>
       <div class="station-body">
         <h3 class="station-title">${stationName}</h3>

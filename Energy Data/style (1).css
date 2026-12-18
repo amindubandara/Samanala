@@ -1,0 +1,70 @@
+body {
+    font-family: sans-serif;
+    background-color: #e6ffe6; /* Light green background similar to the image */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #d1ffd1; /* Slightly darker green for the container */
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1200px;
+    overflow-x: auto; /* For responsiveness on smaller screens */
+}
+
+h1 {
+    color: #336633; /* Darker green for the heading */
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+.generation-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.generation-table th,
+.generation-table td {
+    border: 1px solid #aaccad; /* Subtle border color */
+    padding: 12px 15px;
+    text-align: center;
+    white-space: nowrap; /* Prevent data from wrapping */
+}
+
+.generation-table thead th {
+    background-color: #5cb85c; /* Green background for header */
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.generation-table tbody tr:nth-child(even) {
+    background-color: #e0f9e0; /* Slightly different background for even rows */
+}
+
+.generation-table tbody tr:nth-child(odd) {
+    background-color: #f0fff0; /* Lighter background for odd rows */
+}
+
+.generation-table tbody td {
+    color: #333;
+    font-size: 0.9em;
+}
+
+/* Style for the first column (labels) */
+.generation-table tbody tr td:first-child {
+    text-align: left;
+    font-weight: bold;
+    background-color: #a4d4a4; /* A distinct background for the first column */
+    color: #224422;
+}

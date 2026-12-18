@@ -1,0 +1,710 @@
+<?php
+// Database configuration
+$host = "www.samanalacomplex.lk";
+$dbname = "samanal4_livedata";
+$username = "samanal4_data";
+$password = "samanal41679";
+
+define('BASE_DIR', __DIR__);
+define('TOKEN_FILE', BASE_DIR . '/auth_token.json');
+define('LOG_FILE', BASE_DIR . '/ceb_errors.log');
+define('STATUS_FILE', BASE_DIR . '/last_run_status.json');
+define('LOCK_FILE', BASE_DIR . '/ceb_process.lock');
+define('UPDATE_INTERVAL', 600); // 10 minutes (600 seconds)
+
+session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+/**
+ * Updates the status file with the latest run information.
+ *
+ * @param string $status The status of the last run (e.g., 'SUCCESS', 'ERROR', 'INFO').
+ * @param string $message A descriptive message about the run.
+ * @param int $recordCount The number of records processed (optional).
+ */
+function updateStatus($status, $message, $recordCount = 0) {
+    // Get the current time for 'last_run'
+    $currentTime = date('Y-m-d H:i:s');
+    
+    $statusData = [
+        'last_run' => $currentTime,
+        'status' => $status,
+        'message' => $message,
+        'records_updated' => $recordCount,
+        'next_run' => date('Y-m-d H:i:s', strtotime($currentTime) + UPDATE_INTERVAL)
+    ];
+    file_put_contents(STATUS_FILE, json_encode($statusData, JSON_PRETTY_PRINT));
+}
+
+function logError($message) {
+    error_log(date('Y-m-d H:i:s') . " ERROR: " . $message . "\n", 3, "ceb_errors.log");
+}
+
+function logMessage($type, $message) {
+    $logEntry = date('Y-m-d H:i:s') . " [{$type}]: " . $message . "\n";
+    error_log($logEntry, 3, LOG_FILE);
+    echo $logEntry;
+}
+
+function getStoredToken() {
+    if (!file_exists(TOKEN_FILE)) {
+        return null;
+    }
+    
+    $tokenData = json_decode(file_get_contents(TOKEN_FILE), true);
+    if (!$tokenData || !isset($tokenData['token']) || !isset($tokenData['expires_at'])) {
+        return null;
+    }
+    
+    // Refresh token 5 minutes before expiration to avoid issues
+    if (time() > strtotime($tokenData['expires_at']) - 300) { 
+        return null;
+    }
+    
+    return $tokenData['token'];
+}
+
+function storeToken($token, $expiresIn = 3600) {
+    $tokenData = [
+        'token' => $token,
+        'expires_at' => date('Y-m-d H:i:s', time() + $expiresIn)
+    ];
+    file_put_contents(TOKEN_FILE, json_encode($tokenData));
+}
+
+function getAuthToken($maxRetries = 3, $retryDelay = 5) {
+    $token = getStoredToken();
+    if ($token) {
+        return $token;
+    }
+
+    $attempt = 0;
+    while ($attempt < $maxRetries) {
+        try {
+            $auth_curl = curl_init();
+            $auth_data = http_build_query([
+                'username' => '099995',
+                'password' => 'admin@mcweb'
+            ]);
+            
+            curl_setopt_array($auth_curl, [
+                CURLOPT_URL => 'https://cebassist.ceb.lk/AuthToken',
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 30,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => $auth_data,
+                CURLOPT_HTTPHEADER => [
+                    'Content-Type: application/x-www-form-urlencoded',
+                    'Content-Length: ' . strlen($auth_data)
+                ],
+                // Added SSL verification options
+                CURLOPT_SSL_VERIFYPEER => false,
+                CURLOPT_SSL_VERIFYHOST => false
+            ]);
+            
+            logError("Auth attempt " . ($attempt + 1) . " of " . $maxRetries);
+            
+            $auth_response = curl_exec($auth_curl);
+            $http_code = curl_getinfo($auth_curl, CURLINFO_HTTP_CODE);
+            
+            logError("HTTP Code: " . $http_code);
+            logError("Raw Response: " . $auth_response);
+            
+            if (curl_errno($auth_curl)) {
+                throw new Exception('Curl error: ' . curl_error($auth_curl));
+            }
+            
+            curl_close($auth_curl);
+            
+            if (empty($auth_response)) {
+                throw new Exception('Empty response received');
+            }
+            
+            $auth_data = json_decode($auth_response, true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                throw new Exception('Invalid JSON: ' . json_last_error_msg());
+            }
+            
+            $token = $auth_data['token'] ?? $auth_data['Token'] ?? $auth_data['access_token'] ?? null;
+            if (!$token) {
+                throw new Exception('No token in response');
+            }
+            
+            storeToken($token);
+            return $token;
+            
+        } catch (Exception $e) {
+            logError("Auth attempt " . ($attempt + 1) . " failed: " . $e->getMessage());
+            
+            $attempt++;
+            if ($attempt < $maxRetries) {
+                logError("Waiting " . $retryDelay . " seconds before retry...");
+                sleep($retryDelay);
+            }
+        }
+    }
+    
+    throw new Exception("Failed to get auth token after " . $maxRetries . " attempts");
+}
+
+function fetchAndUpdateData($pdo, $token) {
+    $curl = curl_init();
+    $dateToday = date('Y-m-d');
+
+    curl_setopt_array($curl, array(
+        CURLOPT_URL => "https://cebassist.ceb.lk/Public/GetGenerationDailyStatistics?data=status&datetoday={$dateToday}&caller=3",
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 30,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'GET',
+        CURLOPT_HTTPHEADER => array(
+            'Content-Type: application/x-www-form-urlencoded',
+            'Authorization: Bearer ' . $token
+        ),
+    ));
+
+    $response = curl_exec($curl);
+    
+    if (curl_errno($curl)) {
+        throw new Exception('Data Curl error: ' . curl_error($curl));
+    }
+    
+    curl_close($curl);
+    
+    $data = json_decode($response, true);
+    if (!$data) {
+        throw new Exception('Data JSON decode error: ' . json_last_error_msg() . ' Response: ' . $response);
+    }
+
+    if (!is_array($data)) {
+        logMessage('WARNING', 'Invalid data format received from CEB API. Expected array, got: ' . gettype($data) . ' Response: ' . print_r($data, true));
+        $data = [];
+    }
+
+    $pdo->beginTransaction();
+    $processedRecords = 0; 
+
+    try {
+        $currentTimestamp = date('Y-m-d H:i:s');
+
+        $upsertStmt = $pdo->prepare("
+            INSERT INTO power_generation_stats
+            (plant_id, plant_name, generation_unit_id, generation_unit_name,
+             status, transaction_datetime, stop_reason, created_at)
+            VALUES
+            (:plant_id, :plant_name, :generation_unit_id, :generation_unit_name,
+             :status, :transaction_datetime, :stop_reason, :created_at)
+            ON DUPLICATE KEY UPDATE
+             plant_name = COALESCE(VALUES(plant_name), plant_name),
+             generation_unit_name = COALESCE(VALUES(generation_unit_name), generation_unit_name),
+             status = COALESCE(VALUES(status), status),
+             transaction_datetime = COALESCE(VALUES(transaction_datetime), transaction_datetime),
+             stop_reason = COALESCE(VALUES(stop_reason), stop_reason),
+             created_at = VALUES(created_at)
+        ");
+
+        foreach ($data as $record) {
+            if (empty($record['plantId']) || empty($record['generationUnitId'])) {
+                logMessage('WARNING', 'Skipping record due to missing plantId or generationUnitId: ' . json_encode($record));
+                continue;
+            }
+
+            $params = [
+                ':plant_id' => $record['plantId'],
+                ':plant_name' => $record['plantName'] ?? null,
+                ':generation_unit_id' => $record['generationUnitId'],
+                ':generation_unit_name' => $record['generationUnitName'] ?? null,
+                ':status' => $record['status'] ?? null,
+                ':transaction_datetime' => !empty($record['transactionDateTime']) ? 
+                    date('Y-m-d H:i:s', strtotime($record['transactionDateTime'])) : null,
+                ':stop_reason' => $record['stopReason'] ?? null,
+                ':created_at' => $currentTimestamp
+            ];
+
+            $upsertStmt->execute($params);
+            $processedRecords++; 
+        }
+
+        $pdo->commit();
+        return $processedRecords;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}
+
+// Handle AJAX actions
+if (isset($_POST['action'])) {
+    header('Content-Type: application/json');
+    
+    switch ($_POST['action']) {
+        case 'start':
+            file_put_contents(BASE_DIR . '/fetch_active', '1');
+            echo json_encode(['status' => 'success', 'message' => 'Fetching started']);
+            break;
+            
+        case 'stop':
+            if (file_exists(BASE_DIR . '/fetch_active')) {
+                unlink(BASE_DIR . '/fetch_active');
+            }
+            if (file_exists(LOCK_FILE)) {
+                unlink(LOCK_FILE);
+            }
+            echo json_encode(['status' => 'success', 'message' => 'Fetching stopped']);
+            break;
+            
+        case 'status':
+            $isActive = file_exists(BASE_DIR . '/fetch_active');
+            $lastRun = file_exists(STATUS_FILE) ? json_decode(file_get_contents(STATUS_FILE), true) : null;
+            $logs = file_exists(LOG_FILE) ? array_slice(file(LOG_FILE), -10) : [];
+            
+            echo json_encode([
+                'active' => $isActive,
+                'lastRun' => $lastRun,
+                'logs' => $logs
+            ]);
+            break;
+            
+        case 'fetch':
+            $lock_fp = fopen(LOCK_FILE, 'c+');
+            if ($lock_fp === false) {
+                logMessage('ERROR', 'Could not open lock file: ' . LOCK_FILE);
+                echo json_encode(['status' => 'error', 'message' => 'Could not acquire lock.']);
+                exit;
+            }
+
+            if (!flock($lock_fp, LOCK_EX | LOCK_NB)) {
+                logMessage('INFO', 'Another instance of the script is already running. Skipping fetch.');
+                fclose($lock_fp);
+                echo json_encode(['status' => 'info', 'message' => 'Another fetch process is already running.']);
+                exit;
+            }
+
+            register_shutdown_function(function() use ($lock_fp) {
+                flock($lock_fp, LOCK_UN);
+                fclose($lock_fp);
+                if (file_exists(LOCK_FILE)) {
+                    unlink(LOCK_FILE);
+                }
+            });
+
+            if (file_exists(BASE_DIR . '/fetch_active')) {
+                try {
+                    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password, array(
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_TIMEOUT => 60,
+                        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8"
+                    ));
+                    
+                    $token = getAuthToken();
+                    $recordCount = fetchAndUpdateData($pdo, $token);
+                    
+                    logMessage('INFO', "Successfully processed $recordCount records from CEB API.");
+                    updateStatus('SUCCESS', "Processed $recordCount records", $recordCount);
+                    
+                    echo json_encode(['status' => 'success', 'message' => "Processed $recordCount records"]);
+                } catch (Exception $e) {
+                    logMessage('ERROR', 'Fetch failed: ' . $e->getMessage());
+                    updateStatus('ERROR', 'Fetch failed: ' . $e->getMessage());
+                    echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+                } finally {
+                }
+            } else {
+                logMessage('INFO', 'Fetch not active. Skipping manual fetch.');
+                echo json_encode(['status' => 'info', 'message' => 'Auto fetch is not active.']);
+            }
+            break;
+    }
+    exit;
+}
+
+try {
+    // Calculate yesterday's date
+    $dateToday = date('Y-m-d', strtotime('-1 day'));
+    
+    // Create database connection
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_TIMEOUT => 60
+    ]);
+    
+    // Get auth token with retry logic
+    $token = getAuthToken();
+    logError("Successfully obtained token: " . $token);
+    
+    // Fetch reservoir level data
+    $curl_reservoir = curl_init();
+    $apiUrl_reservoir = "https://cebassist.ceb.lk/Public/GetGenerationDailyStatistics?data=reservoirlevel&datetoday={$dateToday}&caller=3";
+    
+    logError("Calling API URL: " . $apiUrl_reservoir);
+    
+    curl_setopt_array($curl_reservoir, [
+        CURLOPT_URL => $apiUrl_reservoir,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 30,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'GET',
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/x-www-form-urlencoded',
+            'Authorization: Bearer ' . $token,
+            'Cookie: SRV_ID=S71'
+        ],
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_SSL_VERIFYHOST => false
+    ]);
+    
+    $response_reservoir = curl_exec($curl_reservoir);
+    $http_code_reservoir = curl_getinfo($curl_reservoir, CURLINFO_HTTP_CODE);
+    
+    logError("Reservoir API HTTP Code: " . $http_code_reservoir);
+    logError("Reservoir API Raw Response: " . $response_reservoir);
+    
+    if (curl_errno($curl_reservoir)) {
+        throw new Exception('Reservoir Data Curl error: ' . curl_error($curl_reservoir));
+    }
+    curl_close($curl_reservoir);
+    
+    if (empty($response_reservoir)) {
+        throw new Exception('Reservoir API returned an empty response.');
+    }
+    
+    $data_reservoir = json_decode($response_reservoir, true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        throw new Exception('Invalid JSON response from Reservoir API: ' . $response_reservoir);
+    }
+    
+    if (!is_array($data_reservoir) || empty($data_reservoir)) {
+        throw new Exception('Invalid data format received from Reservoir API');
+    }
+    
+    $stmt_reservoir = $pdo->prepare("
+        INSERT INTO reservoir_levels (reservoir_id, reservoir_name, water_level_converted, reading_date, rain_fall, created_at)
+        VALUES (:reservoir_id, :reservoir_name, :water_level_converted, :reading_date, :rain_fall, NOW())
+        ON DUPLICATE KEY UPDATE
+            water_level_converted = VALUES(water_level_converted),
+            rain_fall = VALUES(rain_fall),
+            created_at = NOW()
+    ");
+    
+    foreach ($data_reservoir as $record) {
+        $readingDate = DateTime::createFromFormat('m/d/Y H:i:s', $record['readingDate']);
+        if (!$readingDate) {
+            logError("Invalid date format for reservoir " . ($record['reservoirName'] ?? 'Unknown') . ": " . ($record['readingDate'] ?? 'N/A'));
+            continue;
+        }
+        
+        try {
+            $stmt_reservoir->execute([
+                ':reservoir_id' => $record['reservoirId'] ?? null,
+                ':reservoir_name' => $record['reservoirName'] ?? null,
+                ':water_level_converted' => $record['waterLevelConverted'] ?? null,
+                ':reading_date' => $readingDate->format('Y-m-d H:i:s'),
+                ':rain_fall' => $record['rainFall'] ?? null
+            ]);
+            
+            echo "Successfully inserted/updated data for reservoir: " . ($record['reservoirName'] ?? 'Unknown') . "\n";
+        } catch (PDOException $e) {
+            logError("Database error for reservoir " . ($record['reservoirName'] ?? 'Unknown') . ": " . $e->getMessage());
+        }
+    }
+
+    echo "Reservoir data processing completed successfully for date: " . $dateToday . "\n";
+    
+    // Fetch power generation energy data
+    $curl_energy = curl_init();
+    $apiUrl_energy = "https://cebassist.ceb.lk/Public/GetGenerationDailyStatistics?data=energy&datetoday={$dateToday}&caller=3";
+    
+    logError("Calling API URL: " . $apiUrl_energy);
+    
+    curl_setopt_array($curl_energy, [
+        CURLOPT_URL => $apiUrl_energy,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 30,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'GET',
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/x-www-form-urlencoded',
+            'Authorization: Bearer ' . $token,
+            'Cookie: SRV_ID=S71'
+        ],
+        CURLOPT_SSL_VERIFYPEER => false,
+        CURLOPT_SSL_VERIFYHOST => false
+    ]);
+    
+    $response_energy = curl_exec($curl_energy);
+    $http_code_energy = curl_getinfo($curl_energy, CURLINFO_HTTP_CODE);
+    
+    logError("Energy API HTTP Code: " . $http_code_energy);
+    logError("Energy API Raw Response: " . $response_energy);
+    
+    if (curl_errno($curl_energy)) {
+        throw new Exception('Energy Data Curl error: ' . curl_error($curl_energy));
+    }
+    curl_close($curl_energy);
+    
+    if (empty($response_energy)) {
+        throw new Exception('Energy API returned an empty response.');
+    }
+    
+    $data_energy = json_decode($response_energy, true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        throw new Exception('Invalid JSON response from Energy API: ' . $response_energy);
+    }
+    
+    if (!is_array($data_energy) || empty($data_energy)) {
+        throw new Exception('Invalid data format received from Energy API');
+    }
+    
+    $stmt_energy = $pdo->prepare("
+        INSERT INTO power_generation_energy_stats2
+            (plant_id, plant_name, net_energy, reading_date, created_at)
+        VALUES 
+            (:plant_id, :plant_name, :net_energy, :reading_date, NOW())
+        ON DUPLICATE KEY UPDATE
+            net_energy = VALUES(net_energy),
+            created_at = NOW()
+    ");
+    
+    foreach ($data_energy as $record) {
+        $readingDate = DateTime::createFromFormat('m/d/Y H:i:s', $record['readingDate']);
+        if (!$readingDate) {
+            logError("Invalid date format for plant " . $record['plantName'] . ": " . $record['readingDate']);
+            continue;
+        }
+        
+        try {
+            $stmt_energy->execute([
+                ':plant_id' => $record['plantId'],
+                ':plant_name' => $record['plantName'],
+                ':net_energy' => $record['netEnergy'],
+                ':reading_date' => $readingDate->format('Y-m-d H:i:s')
+            ]);
+            
+            echo "Successfully inserted/updated data for plant: " . $record['plantName'] . "\n";
+        } catch (PDOException $e) {
+            logError("Database error for plant " . $record['plantName'] . ": " . $e->getMessage());
+        }
+    }
+    
+    echo "Energy data processing completed successfully for date: " . $dateToday . "\n";
+
+} catch (Exception $e) {
+    logError("General error: " . $e->getMessage());
+    die("Error: " . $e->getMessage());
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEB Data Controller</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .status-panel { 
+            background: #f5f5f5; 
+            padding: 15px; 
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .log-panel {
+            height: 400px;
+            overflow-y: auto;
+            background: #f8f8f8;
+            padding: 15px;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover { opacity: 0.9; }
+        #stopBtn { background: #f44336; }
+        .status-running { color: green; font-weight: bold; }
+        .status-stopped { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CEB Data Controller</h1>
+        
+        <div class="controls">
+            <button id="startBtn">Start Auto Fetch</button>
+            <button id="stopBtn">Stop Auto Fetch</button>
+            <button id="manualFetchBtn">Manual Fetch Now</button>
+        </div>
+        
+        <div class="status-panel">
+            <h3>Status Information</h3>
+            <p>Current Status: <span id="currentStatus">Checking...</span></p>
+            <p>Last Run: <span id="lastRunTime">Checking...</span></p>
+            <p>Next Scheduled Run: <span id="nextRunTime">Checking...</span></p>
+        </div>
+        
+        <div class="log-section">
+            <h3>Live Log</h3>
+            <div id="logPanel" class="log-panel"></div>
+        </div>
+    </div>
+
+    <script>
+        let fetchTimer = null;
+        const UPDATE_INTERVAL_MS = 600000;
+
+        function performFetch(redirectOnComplete = false) {
+            console.log('Attempting to perform fetch...');
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=fetch'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Fetch response:', data);
+                updateStatus();
+
+                if (redirectOnComplete) {
+                    window.location.href = 'admin.php';
+                }
+            })
+            .catch(error => {
+                console.error('Error during fetch:', error);
+                updateStatus();
+
+                if (redirectOnComplete) {
+                    window.location.href = 'admin.php';
+                }
+            });
+        }
+        
+        function updateStatus() {
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=status'
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('currentStatus').textContent = 
+                    data.active ? 'Running' : 'Stopped';
+                document.getElementById('currentStatus').className = 
+                    data.active ? 'status-running' : 'status-stopped';
+                
+                if (data.lastRun) {
+                    document.getElementById('lastRunTime').textContent = 
+                        data.lastRun.last_run || 'Never';
+                    document.getElementById('nextRunTime').textContent = 
+                        data.lastRun.next_run || 'Not scheduled';
+                } else {
+                    document.getElementById('lastRunTime').textContent = 'Never';
+                    document.getElementById('nextRunTime').textContent = 'Not scheduled';
+                }
+                
+                const logPanel = document.getElementById('logPanel');
+                logPanel.innerHTML = data.logs.join('<br>');
+                logPanel.scrollTop = logPanel.scrollHeight;
+            })
+            .catch(error => console.error('Error fetching status:', error));
+        }
+        
+        function startFetching() {
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=start'
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                if (data.status === 'success') {
+                    if (fetchTimer) {
+                        clearInterval(fetchTimer);
+                    }
+                    performFetch();
+                    fetchTimer = setInterval(performFetch, UPDATE_INTERVAL_MS);
+                }
+                updateStatus();
+            })
+            .catch(error => console.error('Error starting fetch:', error));
+        }
+        
+        function stopFetching() {
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=stop'
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                if (fetchTimer) {
+                    clearInterval(fetchTimer);
+                    fetchTimer = null;
+                }
+                updateStatus();
+            })
+            .catch(error => console.error('Error stopping fetch:', error));
+        }
+        
+        document.getElementById('startBtn').addEventListener('click', startFetching);
+        document.getElementById('stopBtn').addEventListener('click', stopFetching);
+        
+        document.getElementById('manualFetchBtn').addEventListener('click', () => {
+            performFetch(true);
+        });
+        
+        updateStatus();
+
+        setInterval(updateStatus, 5000);
+
+        function initializeAutoFetchTimer() {
+            fetch('', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'action=status'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.active && !fetchTimer) {
+                    console.log('Re-initializing auto fetch timer based on server status.');
+                    fetchTimer = setInterval(performFetch, UPDATE_INTERVAL_MS);
+                }
+            })
+            .catch(error => console.error('Error initializing auto fetch timer:', error));
+        }
+        initializeAutoFetchTimer();
+    </script>
+</body>
+</html>
