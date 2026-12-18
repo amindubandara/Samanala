@@ -1058,9 +1058,7 @@ function renderStationDetailsView(stationId) {
     </div>
   ` : '';
 
-  const u1 = getUnitChipHtml(st.statusUnits[0] || 'NA');
-  const u2 = getUnitChipHtml(st.statusUnits[1] || 'NA');
-  const u3 = getUnitChipHtml(st.statusUnits[2] || 'NA');
+  const unitChipsHtml = st.statusUnits.map(u => getUnitChipHtml(u)).join(' ');
 
   const quickChipsHtml = STATIONS_DATA.map(item => {
     const sName = (currentLang === 'si' && item.nameSi) ? item.nameSi : (currentLang === 'ta' && item.nameTa) ? item.nameTa : item.name;
@@ -1106,7 +1104,7 @@ function renderStationDetailsView(stationId) {
       </div>
       <div class="telemetry-strip-cell">
         <span class="label"><i class="fa-solid fa-microchip"></i> ${t.unitStatusTitle || 'Unit Machine Status'}</span>
-        <div style="display:flex; gap:6px; margin-top:4px;">${u1} ${u2} ${u3}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">${unitChipsHtml}</div>
       </div>
     </div>
 
