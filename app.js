@@ -80,7 +80,8 @@ const TRANSLATIONS = {
     colCapacity: 'Capacity',
     colUnit1: 'Unit 01',
     colUnit2: 'Unit 02',
-    colUnit3: 'Unit 03 / 04',
+    colUnit3: 'Unit 03',
+    colUnit4: 'Unit 04',
     colDispatch: 'Current Dispatch',
     colTotal: 'Complex Total',
     chartShareTitle: 'Hydro Unit Operating Status Share',
@@ -212,7 +213,8 @@ const TRANSLATIONS = {
     colCapacity: 'ධාරිතාව',
     colUnit1: 'ඒකක 01',
     colUnit2: 'ඒකක 02',
-    colUnit3: 'ඒකක 03 / 04',
+    colUnit3: 'ඒකක 03',
+    colUnit4: 'ඒකක 04',
     colDispatch: 'වත්මන් ජනනය',
     colTotal: 'සංකීර්ණ එකතුව',
     chartShareTitle: 'ජනක යන්ත්‍ර ක්‍රියාකාරී අනුපාතය',
@@ -344,7 +346,8 @@ const TRANSLATIONS = {
     colCapacity: 'திறன்',
     colUnit1: 'அலகு 01',
     colUnit2: 'அலகு 02',
-    colUnit3: 'அலகு 03 / 04',
+    colUnit3: 'அலகு 03',
+    colUnit4: 'அலகு 04',
     colDispatch: 'தற்போதைய உற்பத்தி',
     colTotal: 'வளாக மொத்தம்',
     chartShareTitle: 'நீர்மின் அலகு செயல்பாட்டுப் பங்கு',
@@ -1164,6 +1167,8 @@ document.addEventListener('DOMContentLoaded', () => {
   try { setupModals(); } catch (e) { console.error('setupModals error:', e); }
   try { setupMobileNav(); } catch (e) { console.error('setupMobileNav error:', e); }
   try { updateLiveTimestamp(); } catch (e) { console.error('updateLiveTimestamp error:', e); }
+  try { fetchLiveSamanalaTelemetry(false); } catch (e) { console.error('telemetry init error:', e); }
+  setInterval(() => { try { fetchLiveSamanalaTelemetry(false); } catch (e) {} }, 60000);
 
   window.addEventListener('popstate', handleRoute);
   window.addEventListener('hashchange', handleRoute);
@@ -1438,6 +1443,7 @@ function renderTelemetryTable() {
         <td>${getUnitChipHtml(st.statusUnits[0] || 'NA')}</td>
         <td>${getUnitChipHtml(st.statusUnits[1] || 'NA')}</td>
         <td>${getUnitChipHtml(st.statusUnits[2] || 'NA')}</td>
+        <td>${getUnitChipHtml(st.statusUnits[3] || 'NA')}</td>
         <td><span class="dispatch-badge">${st.currentMw} MW</span></td>
       </tr>
     `;
@@ -1503,14 +1509,16 @@ function renderGenerationBreakdownTable() {
 // ==========================================
 // 7. CHART.JS TELEMETRY & RESERVOIR GAUGES
 // ==========================================
+let hydroPieChartInst = null;
+let stationBarChartInst = null;
 const reservoirGauges = {};
 
 const RESERVOIR_METRICS_CONFIG = [
-  { canvasId: 'resChartSamanalawewa', defaultPct: 84.2, defaultColor: '#8d1c3d' },
-  { canvasId: 'resChartKukule', defaultPct: 91.5, defaultColor: '#0284c7' },
-  { canvasId: 'resChartUma', defaultPct: 78.0, defaultColor: '#10b981' },
-  { canvasId: 'resChartInginiyagala', defaultPct: 68.5, defaultColor: '#0ea5e9' },
-  { canvasId: 'resChartUdawalawa', defaultPct: 72.4, defaultColor: '#16a34a' }
+  { key: 'samanalawewareservoir', canvasId: 'resChartSamanalawewa', levelId: 'smwLevelVal', pctId: 'smwPctText', barId: 'smwProgressBar', defaultLvl: 455.80, defaultPct: 84.2, defaultColor: '#8d1c3d' },
+  { key: 'kukulepond', canvasId: 'resChartKukule', levelId: 'kukLevelVal', pctId: 'kukPctText', barId: 'kukProgressBar', defaultLvl: 205.65, defaultPct: 91.5, defaultColor: '#0284c7' },
+  { key: 'dyraabapond', canvasId: 'resChartUma', levelId: 'umaLevelVal', pctId: 'umaPctText', barId: 'umaProgressBar', defaultLvl: 1171.40, defaultPct: 78.0, defaultColor: '#10b981' },
+  { key: 'senanayakesamudraya', canvasId: 'resChartInginiyagala', levelId: 'ingLevelVal', pctId: 'ingPctText', barId: 'ingProgressBar', defaultLvl: 75.40, defaultPct: 68.5, defaultColor: '#0ea5e9' },
+  { key: 'udawalawareservoir', canvasId: 'resChartUdawalawa', levelId: 'udaLevelVal', pctId: 'udaPctText', barId: 'udaProgressBar', defaultLvl: 85.10, defaultPct: 72.4, defaultColor: '#16a34a' }
 ];
 
 function renderOrUpdateReservoirGauge(canvasId, pct, color) {
@@ -1567,7 +1575,7 @@ function initCharts() {
 
   const pieCtx = document.getElementById('hydroStatusPieChart');
   if (pieCtx) {
-    new Chart(pieCtx, {
+    hydroPieChartInst = new Chart(pieCtx, {
       type: 'doughnut',
       data: {
         labels: ['Running', 'Standby', 'Planned Outage', 'Forced Outage'],
@@ -1599,7 +1607,7 @@ function initCharts() {
 
   const barCtx = document.getElementById('stationDispatchBarChart');
   if (barCtx) {
-    new Chart(barCtx, {
+    stationBarChartInst = new Chart(barCtx, {
       type: 'bar',
       data: {
         labels: ['Samanalawewa', 'Kukule Ganga', 'Uma Oya', 'Inginiyagala', 'Udawalawa'],
@@ -1686,14 +1694,139 @@ function showToast(message, duration = 4000) {
   }, duration);
 }
 
-window.refreshGenerationData = function () {
+function applySamanalaTelemetry(data) {
+  if (!data || !data.plants) return;
+
+  if (data.recordDate) currentRecordDate = data.recordDate;
   updateLiveTimestamp();
+
+  let totalDispatchMw = 0;
+  let runningCount = 0;
+  let standbyOrMaintCount = 0;
+  let forcedCount = 0;
+
+  STATIONS_DATA.forEach(st => {
+    const p = data.plants[st.id];
+    if (p) {
+      if (typeof p.dailyGen === 'number') st.dailyGenGwh = p.dailyGen;
+      if (typeof p.annualGen === 'number') st.annualGenGwh = p.annualGen;
+      if (typeof p.expectedAnnualGen === 'number' && p.expectedAnnualGen > 0) {
+        st.annualTargetGwh = `${p.expectedAnnualGen.toFixed(1)} GWh`;
+      }
+      if (Array.isArray(p.units) && p.units.length > 0) {
+        st.statusUnits = p.units;
+      }
+    }
+
+    const totalUnitsForPlant = st.units || st.statusUnits.length || 1;
+    const runningForPlant = st.statusUnits.filter(u => u === 'R').length;
+    st.currentMw = +((st.capacityNum / totalUnitsForPlant) * runningForPlant).toFixed(1);
+    totalDispatchMw += st.currentMw;
+
+    st.statusUnits.forEach(u => {
+      if (u === 'R') runningCount++;
+      else if (u === 'S' || u === 'PO') standbyOrMaintCount++;
+      else if (u === 'FO') forcedCount++;
+    });
+  });
+
+  if (data.totals) {
+    if (typeof data.totals.runningUnits === 'number') runningCount = data.totals.runningUnits;
+    if (typeof data.totals.maintenanceUnits === 'number') standbyOrMaintCount = data.totals.maintenanceUnits;
+    if (typeof data.totals.stoppedUnits === 'number') forcedCount = data.totals.stoppedUnits;
+  }
+
+  const dispatchEl = document.getElementById('complexDispatchMw');
+  if (dispatchEl) dispatchEl.textContent = `${totalDispatchMw.toFixed(1)} MW`;
+  const runEl = document.getElementById('complexRunUnits');
+  if (runEl) runEl.textContent = runningCount;
+  const stbyEl = document.getElementById('complexStandbyUnits');
+  if (stbyEl) stbyEl.textContent = standbyOrMaintCount;
+
   renderTelemetryTable();
   renderGenerationBreakdownTable();
-  const msg = currentLang === 'si'
-    ? `🔄 දෛනික සංඛ්‍යාලේඛන යාවත්කාලීන විය (${currentRecordDate}).`
-    : currentLang === 'ta'
-      ? `🔄 தினசரி புள்ளிவிவரம் புதுப்பிக்கப்பட்டது (${currentRecordDate}).`
-      : `🔄 Daily Statistics synchronized for record date: ${currentRecordDate}`;
-  showToast(msg, 3500);
+
+  if (hydroPieChartInst) {
+    hydroPieChartInst.data.datasets[0].data = [runningCount, 0, standbyOrMaintCount, forcedCount];
+    hydroPieChartInst.update();
+
+    const legendContainer = document.getElementById('pieChartLegend');
+    if (legendContainer) {
+      legendContainer.innerHTML = `
+        <div class="chart-stat-item"><span style="width:10px;height:10px;border-radius:50%;background:#8cb347;display:inline-block;"></span> ${runningCount} Run</div>
+        <div class="chart-stat-item"><span style="width:10px;height:10px;border-radius:50%;background:#f5cc00;display:inline-block;"></span> 0 Stby</div>
+        <div class="chart-stat-item"><span style="width:10px;height:10px;border-radius:50%;background:#475569;display:inline-block;"></span> ${standbyOrMaintCount} Maint</div>
+        <div class="chart-stat-item"><span style="width:10px;height:10px;border-radius:50%;background:#d93838;display:inline-block;"></span> ${forcedCount} Out</div>
+      `;
+    }
+  }
+
+  if (stationBarChartInst) {
+    stationBarChartInst.data.datasets[0].data = STATIONS_DATA.map(s => s.currentMw);
+    stationBarChartInst.update();
+  }
+
+  if (data.reservoirs) {
+    RESERVOIR_METRICS_CONFIG.forEach(cfg => {
+      const r = data.reservoirs[cfg.key] || (cfg.key === 'dyraabapond' ? data.reservoirs['puhulpolapond'] : null);
+      if (r) {
+        const lvlEl = document.getElementById(cfg.levelId);
+        if (lvlEl && typeof r.level === 'number') lvlEl.textContent = `${r.level.toFixed(2)} m MSL`;
+        const pctEl = document.getElementById(cfg.pctId);
+        if (pctEl && typeof r.percentage === 'number') pctEl.textContent = `${r.percentage.toFixed(1)}%`;
+        const barEl = document.getElementById(cfg.barId);
+        if (barEl && typeof r.percentage === 'number') barEl.style.width = `${r.percentage}%`;
+        renderOrUpdateReservoirGauge(cfg.canvasId, r.percentage, r.color || cfg.defaultColor);
+      }
+    });
+  }
+}
+
+async function fetchLiveSamanalaTelemetry(isManual = false) {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 7000);
+    const res = await fetch('api/telemetry.php', { signal: controller.signal, cache: 'no-cache' });
+    clearTimeout(timeoutId);
+
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok) {
+        applySamanalaTelemetry(json);
+        try { localStorage.setItem('samanala_live_telemetry', JSON.stringify(json)); } catch (e) {}
+        if (isManual) {
+          const msg = currentLang === 'si'
+            ? `🔄 දෛනික සංඛ්‍යාලේඛන සජීවීව යාවත්කාලීන විය (${json.recordDate}).`
+            : currentLang === 'ta'
+              ? `🔄 தினசரி புள்ளிவிவரம் நேரலையில் புதுப்பிக்கப்பட்டது (${json.recordDate}).`
+              : `🔄 Live Samanala telemetry synchronized (${json.recordDate})`;
+          showToast(msg, 3500);
+        }
+        return;
+      }
+    }
+  } catch (err) {
+    console.log('Live telemetry fetch notice (using cached/default snapshot):', err.message);
+  }
+
+  try {
+    const cached = localStorage.getItem('samanala_live_telemetry');
+    if (cached) applySamanalaTelemetry(JSON.parse(cached));
+  } catch (e) {}
+
+  if (isManual) {
+    updateLiveTimestamp();
+    renderTelemetryTable();
+    renderGenerationBreakdownTable();
+    const msg = currentLang === 'si'
+      ? `🔄 දෛනික සංඛ්‍යාලේඛන යාවත්කාලීන විය (${currentRecordDate}).`
+      : currentLang === 'ta'
+        ? `🔄 தினசரி புள்ளிவிவரம் புதுப்பிக்கப்பட்டது (${currentRecordDate}).`
+        : `🔄 Daily Statistics updated for record date: ${currentRecordDate}`;
+    showToast(msg, 3500);
+  }
+}
+
+window.refreshGenerationData = function () {
+  fetchLiveSamanalaTelemetry(true);
 };
