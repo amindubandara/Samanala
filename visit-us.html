@@ -19,7 +19,7 @@
 
   <style>
     .visit-booking-section {
-      margin-top: 44px;
+      margin-top: 0;
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-top: 4px solid var(--egl-maroon);
@@ -276,7 +276,7 @@
             </div>
           </li>
           <li class="nav-item">
-            <a href="admin.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
+            <a href="contact.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
           </li>
         </ul>
       </nav>
@@ -315,71 +315,7 @@
       </div>
     </div>
 
-    <div class="visit-main-wrapper container" style="width: 100%; max-width: 100%; margin: 40px 0;">
-      <h2 class="visit-section-title" data-i18n="visitDestTitle"><i class="fa-solid fa-location-dot" style="color:var(--egl-maroon);"></i> Available Stations for Educational Visits</h2>
-
-      <div class="visit-destinations-grid">
-        <div class="visit-dest-card">
-          <div class="visit-dest-img" style="background-image: url('images/Samanalaweva/1.jpg');">
-            <span class="dest-badge">Sabaragamuwa • Belihuloya</span>
-          </div>
-          <div class="visit-dest-body">
-            <h3 class="dest-title">Samanalawewa Power Station &amp; Dam</h3>
-            <p class="dest-desc">Explore the 100m rockfill dam across the Walawe Ganga and the 120 MW powerhouse complex nestled in the scenic Belihuloya valley.</p>
-            <ul class="dest-meta-list">
-              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
-              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Belihuloya / Balangoda</li>
-              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Power Station &amp; Dam Visits (3–4 Days Advance)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="visit-dest-card">
-          <div class="visit-dest-img" style="background-image: url('images/Kukule/1.jpeg');">
-            <span class="dest-badge">Kalutara / Ratnapura • Kalawana</span>
-          </div>
-          <div class="visit-dest-body">
-            <h3 class="dest-title">Kukule Ganga (Dam Visits Only)</h3>
-            <p class="dest-desc">Observe the concrete gravity diversion dam, spillway gates, and intake structure on the Kukule Ganga. Note: Only dam visits are currently available.</p>
-            <ul class="dest-meta-list">
-              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
-              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Molkawa / Kalawana</li>
-              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Dam Observation Only • Prior Clearance</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="visit-dest-card">
-          <div class="visit-dest-img" style="background-image: url('images/iginiyagala/1.jpg');">
-            <span class="dest-badge">Eastern Province • Ampara</span>
-          </div>
-          <div class="visit-dest-body">
-            <h3 class="dest-title">Inginiyagala Power Station (Gal Oya)</h3>
-            <p class="dest-desc">Visit Sri Lanka's historic multi-purpose hydro station at Senanayake Samudraya, supporting both power generation and Gal Oya irrigation.</p>
-            <ul class="dest-meta-list">
-              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
-              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Inginiyagala, Ampara</li>
-              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Official Letterhead Request Required</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="visit-dest-card">
-          <div class="visit-dest-img" style="background-image: url('images/Udawalava/1.jpeg');">
-            <span class="dest-badge">Walawe Basin • Udawalawa</span>
-          </div>
-          <div class="visit-dest-body">
-            <h3 class="dest-title">Udawalawa Power Station</h3>
-            <p class="dest-desc">Inspect the downstream irrigation-integrated hydro station located adjacent to the Udawalawa reservoir bund. (Note: Uma Oya is currently unavailable due to maintenance.)</p>
-            <ul class="dest-meta-list">
-              <li><i class="fa-solid fa-clock"></i> <strong>Visiting Hours:</strong> 8:30 AM – 4:00 PM</li>
-              <li><i class="fa-solid fa-location-crosshairs"></i> <strong>Location:</strong> Udawalawa, Ratnapura</li>
-              <li><i class="fa-solid fa-circle-info"></i> <strong>Access:</strong> Prior Clearance Required</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
+    <div class="visit-main-wrapper container" style="width: 100%; max-width: 100%; margin: 24px 0 40px;">
       <!-- POWER STATION VISIT BOOKING FORM (from visit/index (14).php) -->
       <section class="visit-booking-section" id="bookingFormSection">
         <div class="visit-booking-header">
@@ -708,22 +644,6 @@
           }
 
           const refId = 'SMC-' + Math.floor(100000 + Math.random() * 900000);
-          try {
-            const existing = JSON.parse(localStorage.getItem('samanala_visit_bookings') || '[]');
-            existing.unshift({
-              id: refId,
-              name: `${formData.get('title')} ${formData.get('Name')}`.trim(),
-              org: formData.get('Organization'),
-              station: stationText,
-              visitType: formData.get('visit_type') === 'dam' ? 'Dam Visit' : 'Power Station Visit',
-              date: formData.get('date'),
-              time: formData.get('time_slot'),
-              visitors: parseInt(formData.get('visitors_count'), 10) || 1,
-              status: 'New'
-            });
-            localStorage.setItem('samanala_visit_bookings', JSON.stringify(existing));
-          } catch (e) {}
-
           alertBox.className = 'booking-status-alert success';
           alertBox.innerHTML = `
             <strong><i class="fa-solid fa-circle-check"></i> Visit Request Validated (${refId})</strong><br>
