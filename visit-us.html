@@ -276,7 +276,7 @@
             </div>
           </li>
           <li class="nav-item">
-            <a href="contact.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
+            <a href="admin.html" class="btn btn-egl-login nav-pill-btn" data-i18n="navLogin">LOGIN</a>
           </li>
         </ul>
       </nav>
@@ -302,7 +302,7 @@
         <li><a href="news.html" class="mobile-link" data-i18n="navNews">NEWS</a></li>
         <li><a href="visit-us.html" class="mobile-link" data-i18n="navVisitUs">VISIT US</a></li>
         <li><a href="contact.html" class="mobile-link" data-i18n="navContacts">CONTACTS</a></li>
-        <li style="margin-top:10px;"><a href="contact.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a></li>
+        <li style="margin-top:10px;"><a href="admin.html" class="btn btn-egl-login w-100" data-i18n="navLogin">LOGIN</a></li>
       </ul>
     </div>
   </header>
@@ -708,6 +708,22 @@
           }
 
           const refId = 'SMC-' + Math.floor(100000 + Math.random() * 900000);
+          try {
+            const existing = JSON.parse(localStorage.getItem('samanala_visit_bookings') || '[]');
+            existing.unshift({
+              id: refId,
+              name: `${formData.get('title')} ${formData.get('Name')}`.trim(),
+              org: formData.get('Organization'),
+              station: stationText,
+              visitType: formData.get('visit_type') === 'dam' ? 'Dam Visit' : 'Power Station Visit',
+              date: formData.get('date'),
+              time: formData.get('time_slot'),
+              visitors: parseInt(formData.get('visitors_count'), 10) || 1,
+              status: 'New'
+            });
+            localStorage.setItem('samanala_visit_bookings', JSON.stringify(existing));
+          } catch (e) {}
+
           alertBox.className = 'booking-status-alert success';
           alertBox.innerHTML = `
             <strong><i class="fa-solid fa-circle-check"></i> Visit Request Validated (${refId})</strong><br>
