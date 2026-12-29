@@ -84,6 +84,159 @@
       color: var(--egl-maroon-dark);
       margin-bottom: 8px;
     }
+
+    /* Intelligent Unit Staff Autoplay Slideshow */
+    .unit-staff-slider {
+      margin-top: auto;
+      border-top: 1px solid var(--border-light);
+      padding-top: 18px;
+      position: relative;
+    }
+    .staff-slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .staff-slider-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--egl-maroon);
+    }
+    .staff-slider-arrows {
+      display: flex;
+      gap: 6px;
+    }
+    .staff-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--egl-maroon-dark);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .staff-nav-btn:hover {
+      background: var(--egl-maroon);
+      color: #ffffff;
+      border-color: var(--egl-maroon);
+    }
+    .staff-slide-stage {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .staff-photo-slot {
+      width: 112px;
+      height: 126px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 auto 12px;
+      position: relative;
+      background: linear-gradient(135deg, #f5ebee 0%, #eef5e6 100%);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .staff-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .staff-initials-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--egl-maroon-dark);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.6rem;
+      gap: 4px;
+    }
+    .staff-initials-fallback small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-light);
+      font-family: var(--font-sans);
+    }
+    .staff-member-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+    .staff-member-role {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--egl-maroon);
+      margin-bottom: 6px;
+    }
+    .staff-member-id {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: #f3f4f6;
+      color: var(--text-muted);
+    }
+    .staff-autoplay-track {
+      width: 100%;
+      height: 3px;
+      background: #f1e8eb;
+      border-radius: 9999px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .staff-autoplay-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--egl-maroon), var(--egl-green));
+      transition: width 0.2s linear;
+    }
+    .staff-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .staff-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      border: none;
+      background: #d8c6cc;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .staff-dot.active {
+      width: 22px;
+      background: var(--egl-maroon);
+    }
   </style>
 </head>
 
@@ -265,23 +418,7 @@
                 <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); text-align: justify; margin-bottom: 16px;">
                   Mr. P.I.A.S. PERERA serves as the Director of the Samanala Complex, overseeing purchases, tenders, payments, CEV vehicle maintenance, civil affairs, and employee medical aid. The complex has around 380 employees, with T.D.K. as Chief Engineer (Electrical), T.N. Mr. Walpita as Civil Engineer, and J.J. Mr. Abeysekera performing additional duties. Permission to visit the power plants under the complex must be obtained through the DGM's office.
                 </p>
-                <div style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: auto;">
-                  <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--egl-maroon); margin-bottom: 8px;">Unit Staff</div>
-                  <ul style="font-size: 0.82rem; color: var(--text-main); line-height: 1.65;">
-                    <li><strong>P.I.A.S. PERERA</strong> — Deputy General Manager</li>
-                    <li><strong>T.N. WALPITA</strong> — Chief Engineer (Mechanical) <span style="color:var(--text-light);">• 038345</span></li>
-                    <li><strong>J.J. ABESEKARA</strong> — Civil Engineer <span style="color:var(--text-light);">• 042973</span></li>
-                    <li><strong>D.K. ASHOKA</strong> — Admin Coordinator <span style="color:var(--text-light);">• 030915</span></li>
-                    <li><strong>G.A. KARUNATHILAKA</strong> — Clerk <span style="color:var(--text-light);">• 043582</span></li>
-                    <li><strong>G.B.S. HEMANTHA</strong> — Clerk <span style="color:var(--text-light);">• 044811</span></li>
-                    <li><strong>K.B.R.P. GAMAMGE</strong> — Clerk <span style="color:var(--text-light);">• 38379</span></li>
-                    <li><strong>H.G.A. PUSHPAKUMARA</strong> — Office Employee <span style="color:var(--text-light);">• 043597</span></li>
-                    <li><strong>K.H.P. CHANDRASENA</strong> — Driver <span style="color:var(--text-light);">• 040075</span></li>
-                    <li><strong>P.A.A.K. SOMARATHNA</strong> — Security Guard <span style="color:var(--text-light);">• 42692</span></li>
-                    <li><strong>MEEGATHENNA</strong> — Security Guard <span style="color:var(--text-light);">• 037070</span></li>
-                    <li><strong>ARIYARATHNA</strong> — Security Guard <span style="color:var(--text-light);">• 037058</span></li>
-                  </ul>
-                </div>
+                <div class="unit-staff-slider" id="slider-director"></div>
               </div>
 
               <div style="background: linear-gradient(180deg, #fffdf4 0%, #ffffff 100%); border: 1px solid var(--border-light); border-top: 4px solid var(--egl-gold-deep); border-radius: 16px; padding: 26px 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
@@ -291,17 +428,7 @@
                 <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); text-align: justify; margin-bottom: 16px;">
                   The Human Resource Unit of the Samanala Complex manages the personal, medical aid, and home files of approximately 380 employees. It handles key tasks such as salary increases, promotions, transfers, grievance resolution, medical allowance payments, and housing loan interest reimbursements, ensuring efficient HR management across all plants and offices under the Deputy General Manager's jurisdiction.
                 </p>
-                <div style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: auto;">
-                  <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #b45309; margin-bottom: 8px;">Unit Staff</div>
-                  <ul style="font-size: 0.82rem; color: var(--text-main); line-height: 1.65;">
-                    <li><strong>M.S.K.N.C. ARIYASENA</strong> — Human Resources Assistant <span style="color:var(--text-light);">• 037942</span></li>
-                    <li><strong>S.G. LIYANAGE</strong> — Admin Coordinator <span style="color:var(--text-light);">• 36500</span></li>
-                    <li><strong>D.R.A.M.V.R. BATANGALA</strong> — Clerk <span style="color:var(--text-light);">• 44788</span></li>
-                    <li><strong>P.H.D. PATHIRANA</strong> — Clerk <span style="color:var(--text-light);">• 041895</span></li>
-                    <li><strong>A.D.T.P. ADDARAGE</strong> — Clerk <span style="color:var(--text-light);">• 037938</span></li>
-                    <li><strong>U.A.D. WIMALASENA</strong> — Typist - English <span style="color:var(--text-light);">• 036151</span></li>
-                  </ul>
-                </div>
+                <div class="unit-staff-slider" id="slider-hr"></div>
               </div>
 
               <div style="background: linear-gradient(180deg, #f5faee 0%, #ffffff 100%); border: 1px solid var(--border-light); border-top: 4px solid var(--egl-green); border-radius: 16px; padding: 26px 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
@@ -311,19 +438,7 @@
                 <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); text-align: justify; margin-bottom: 16px;">
                   The Accounts Unit at Samanala Complex manages the salary files of nearly 380 officers and employees across all plants and the Deputy General Manager's office. They handle salary payments, disaster and vehicle loan payments, salary advances, and monthly and annual account reports, including issuing checks. This unit processes and pays not only the salaries of permanent employees but also those of apprentices, ensuring smooth financial operations for the organization.
                 </p>
-                <div style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: auto;">
-                  <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--egl-green-dark); margin-bottom: 8px;">Unit Staff</div>
-                  <ul style="font-size: 0.82rem; color: var(--text-main); line-height: 1.65;">
-                    <li><strong>K.V.G.C. KARAVITAGE</strong> — Accountant <span style="color:var(--text-light);">• 030416</span></li>
-                    <li><strong>U.P.D.P. KULATHILAKA</strong> — Accounting Assistant <span style="color:var(--text-light);">• 036583</span></li>
-                    <li><strong>M.L.D. GEETHAMALI</strong> — Account Assistant (Ledger) <span style="color:var(--text-light);">• 026769</span></li>
-                    <li><strong>N.P.C. RAJAPAKSHA</strong> — Clerk <span style="color:var(--text-light);">• 041948</span></li>
-                    <li><strong>M.A.P.C. MALAWANA</strong> — Clerk <span style="color:var(--text-light);">• 037227</span></li>
-                    <li><strong>H.V.G.T. DHANUSHAN</strong> — Clerk <span style="color:var(--text-light);">• 036785</span></li>
-                    <li><strong>P.T.T. NIROSHINI</strong> — Clerk <span style="color:var(--text-light);">• 036782</span></li>
-                    <li><strong>L.L. JAYASENA</strong> — KKS <span style="color:var(--text-light);">• 036731</span></li>
-                  </ul>
-                </div>
+                <div class="unit-staff-slider" id="slider-accounts"></div>
               </div>
             </div>
           </div>
@@ -367,6 +482,138 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261217"></script>
+  <script src="app.js?v=20261218_u4"></script>
+  <script>
+    (function () {
+      const UNIT_STAFF_DATA = {
+        'slider-director': {
+          label: 'Director Unit Team',
+          members: [
+            { name: 'P.I.A.S. PERERA', role: 'Deputy General Manager', id: 'Director', photo: 'images/director-samanala.jpg' },
+            { name: 'T.N. WALPITA', role: 'Chief Engineer - Mechanical', id: '038345', photo: 'images/staff/038345.jpg' },
+            { name: 'J.J. ABESEKARA', role: 'Civil Engineer', id: '042973', photo: 'images/staff/042973.jpg' },
+            { name: 'D.K. ASHOKA', role: 'Admin Coordinator', id: '030915', photo: 'images/staff/030915.jpg' },
+            { name: 'G.A. KARUNATHILAKA', role: 'Clerk', id: '043582', photo: 'images/staff/043582.jpg' },
+            { name: 'G.B.S. HEMANTHA', role: 'Clerk', id: '044811', photo: 'images/staff/044811.jpg' },
+            { name: 'K.B.R.P. GAMAMGE', role: 'Clerk', id: '38379', photo: 'images/staff/38379.jpg' },
+            { name: 'H.G.A. PUSHPAKUMARA', role: 'Office Employee', id: '043597', photo: 'images/staff/043597.jpg' },
+            { name: 'K.H.P. CHANDRASENA', role: 'Driver', id: '040075', photo: 'images/staff/040075.jpg' },
+            { name: 'P.A.A.K. SOMARATHNA', role: 'Security Guard', id: '42692', photo: 'images/staff/42692.jpg' },
+            { name: 'MEEGATHENNA', role: 'Security Guard', id: '037070', photo: 'images/staff/037070.jpg' },
+            { name: 'ARIYARATHNA', role: 'Security Guard', id: '037058', photo: 'images/staff/037058.jpg' }
+          ]
+        },
+        'slider-hr': {
+          label: 'HR Unit Team',
+          members: [
+            { name: 'M.S.K.N.C. ARIYASENA', role: 'Human Resources Assistant', id: '037942', photo: 'images/staff/037942.jpg' },
+            { name: 'S.G. LIYANAGE', role: 'Admin Coordinator', id: '36500', photo: 'images/staff/36500.jpg' },
+            { name: 'D.R.A.M.V.R. BATANGALA', role: 'Clerk', id: '44788', photo: 'images/staff/44788.jpg' },
+            { name: 'P.H.D. PATHIRANA', role: 'Clerk', id: '041895', photo: 'images/staff/041895.jpg' },
+            { name: 'A.D.T.P. ADDARAGE', role: 'Clerk', id: '037938', photo: 'images/staff/037938.jpg' },
+            { name: 'U.A.D. WIMALASENA', role: 'Typist - English', id: '036151', photo: 'images/staff/036151.jpg' }
+          ]
+        },
+        'slider-accounts': {
+          label: 'Accounts Unit Team',
+          members: [
+            { name: 'K.V.G.C. KARAVITAGE', role: 'Accountant', id: '030416', photo: 'images/staff/030416.jpg' },
+            { name: 'U.P.D.P. KULATHILAKA', role: 'Accounting Assistant', id: '036583', photo: 'images/staff/036583.jpg' },
+            { name: 'M.L.D. GEETHAMALI', role: 'Account Assistant (Ledger)', id: '026769', photo: 'images/staff/026769.jpg' },
+            { name: 'N.P.C. RAJAPAKSHA', role: 'Clerk', id: '041948', photo: 'images/staff/041948.jpg' },
+            { name: 'M.A.P.C. MALAWANA', role: 'Clerk', id: '037227', photo: 'images/staff/037227.jpg' },
+            { name: 'H.V.G.T. DHANUSHAN', role: 'Clerk', id: '036785', photo: 'images/staff/036785.jpg' },
+            { name: 'P.T.T. NIROSHINI', role: 'Clerk', id: '036782', photo: 'images/staff/036782.jpg' },
+            { name: 'L.L. JAYASENA', role: 'KKS', id: '036731', photo: 'images/staff/036731.jpg' }
+          ]
+        }
+      };
+
+      function getInitials(name) {
+        return (name || '').split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase();
+      }
+
+      Object.keys(UNIT_STAFF_DATA).forEach(containerId => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const cfg = UNIT_STAFF_DATA[containerId];
+        let idx = 0;
+        let paused = false;
+        let progress = 0;
+
+        el.innerHTML = `
+          <div class="staff-slider-top">
+            <span class="staff-slider-label">${cfg.label} (<span class="s-counter">1/${cfg.members.length}</span>)</span>
+            <div class="staff-slider-arrows">
+              <button type="button" class="staff-nav-btn s-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="staff-nav-btn s-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="staff-slide-stage"></div>
+          <div class="staff-autoplay-track"><div class="staff-autoplay-fill"></div></div>
+          <div class="staff-dots"></div>
+        `;
+
+        const stage = el.querySelector('.staff-slide-stage');
+        const counter = el.querySelector('.s-counter');
+        const dotsWrap = el.querySelector('.staff-dots');
+        const fill = el.querySelector('.staff-autoplay-fill');
+
+        function renderSlide() {
+          const m = cfg.members[idx];
+          const initials = getInitials(m.name);
+          counter.textContent = `${idx + 1}/${cfg.members.length}`;
+          stage.innerHTML = `
+            <div class="staff-photo-slot">
+              <img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="staff-initials-fallback" style="display:none;">
+                <span>${initials}</span>
+                <small>Add ${m.id}.jpg</small>
+              </div>
+            </div>
+            <div class="staff-member-name">${m.name}</div>
+            <div class="staff-member-role">${m.role}</div>
+            <span class="staff-member-id">ID: ${m.id}</span>
+          `;
+          dotsWrap.innerHTML = cfg.members.map((_, i) =>
+            `<button type="button" class="staff-dot ${i === idx ? 'active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`
+          ).join('');
+          dotsWrap.querySelectorAll('.staff-dot').forEach(d => {
+            d.addEventListener('click', () => {
+              idx = parseInt(d.getAttribute('data-i'), 10);
+              progress = 0;
+              renderSlide();
+            });
+          });
+        }
+
+        el.querySelector('.s-prev').addEventListener('click', () => {
+          idx = (idx - 1 + cfg.members.length) % cfg.members.length;
+          progress = 0;
+          renderSlide();
+        });
+        el.querySelector('.s-next').addEventListener('click', () => {
+          idx = (idx + 1) % cfg.members.length;
+          progress = 0;
+          renderSlide();
+        });
+        el.addEventListener('mouseenter', () => { paused = true; });
+        el.addEventListener('mouseleave', () => { paused = false; });
+
+        renderSlide();
+
+        setInterval(() => {
+          if (paused) return;
+          progress += 5;
+          if (progress >= 100) {
+            progress = 0;
+            idx = (idx + 1) % cfg.members.length;
+            renderSlide();
+          }
+          fill.style.width = `${progress}%`;
+        }, 150);
+      });
+    })();
+  </script>
 </body>
 </html>
