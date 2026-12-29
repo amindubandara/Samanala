@@ -30,9 +30,57 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css?v=20261218_btn">
+
+  <!-- Home Page Only: Scroll-Driven Dual Background Images -->
+  <style>
+    .home-scroll-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+    .home-scroll-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.45) 100%);
+    }
+    .home-scroll-bg-1 {
+      background-image: url('images/home-bg-1.jpg');
+      opacity: 1;
+    }
+    .home-scroll-bg-2 {
+      background-image: url('images/home-bg-2.jpg');
+      opacity: 0;
+    }
+    body.home-bg-phase-2 .home-scroll-bg-1 {
+      opacity: 0;
+    }
+    body.home-bg-phase-2 .home-scroll-bg-2 {
+      opacity: 1;
+    }
+    /* Let fixed scroll backgrounds show softly through Home sections while keeping cards crisp */
+    main > section:not(.hero-section),
+    .section-corporate,
+    .telemetry-section,
+    .reservoirs-section,
+    .stations-section {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(2px);
+    }
+    main > section:not(.hero-section):nth-of-type(even) {
+      background: rgba(248, 250, 252, 0.74) !important;
+    }
+  </style>
 </head>
 
 <body>
+  <div class="home-scroll-bg home-scroll-bg-1" aria-hidden="true"></div>
+  <div class="home-scroll-bg home-scroll-bg-2" aria-hidden="true"></div>
 
   <!-- Main Corporate Header -->
   <header class="main-header" id="mainHeader">
@@ -1262,6 +1310,22 @@
 
   <!-- Main JavaScript File -->
   <script src="app.js?v=20261218_u4"></script>
+  <script>
+    (function () {
+      function updateHomeScrollBg() {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight <= 0) return;
+        var ratio = window.scrollY / docHeight;
+        if (ratio >= 0.42) {
+          document.body.classList.add('home-bg-phase-2');
+        } else {
+          document.body.classList.remove('home-bg-phase-2');
+        }
+      }
+      window.addEventListener('scroll', updateHomeScrollBg, { passive: true });
+      updateHomeScrollBg();
+    })();
+  </script>
 </body>
 
 </html>
