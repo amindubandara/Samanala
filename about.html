@@ -533,13 +533,14 @@
         return (name || '').split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase();
       }
 
+      const sliders = [];
+      let sharedProgress = 0;
+      let sharedHoverCount = 0;
+
       Object.keys(UNIT_STAFF_DATA).forEach(containerId => {
         const el = document.getElementById(containerId);
         if (!el) return;
         const cfg = UNIT_STAFF_DATA[containerId];
-        let idx = 0;
-        let paused = false;
-        let progress = 0;
 
         el.innerHTML = `
           <div class="staff-slider-top">
@@ -554,16 +555,20 @@
           <div class="staff-dots"></div>
         `;
 
-        const stage = el.querySelector('.staff-slide-stage');
-        const counter = el.querySelector('.s-counter');
-        const dotsWrap = el.querySelector('.staff-dots');
-        const fill = el.querySelector('.staff-autoplay-fill');
+        const state = {
+          idx: 0,
+          members: cfg.members,
+          stage: el.querySelector('.staff-slide-stage'),
+          counter: el.querySelector('.s-counter'),
+          dotsWrap: el.querySelector('.staff-dots'),
+          fill: el.querySelector('.staff-autoplay-fill')
+        };
 
-        function renderSlide() {
-          const m = cfg.members[idx];
+        state.render = function () {
+          const m = state.members[state.idx];
           const initials = getInitials(m.name);
-          counter.textContent = `${idx + 1}/${cfg.members.length}`;
-          stage.innerHTML = `
+          state.counter.textContent = `${state.idx + 1}/${state.members.length}`;
+          state.stage.innerHTML = `
             <div class="staff-photo-slot">
               <img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="staff-initials-fallback" style="display:none;">
@@ -575,44 +580,52 @@
             <div class="staff-member-role">${m.role}</div>
             <span class="staff-member-id">ID: ${m.id}</span>
           `;
-          dotsWrap.innerHTML = cfg.members.map((_, i) =>
-            `<button type="button" class="staff-dot ${i === idx ? 'active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`
+          state.dotsWrap.innerHTML = state.members.map((_, i) =>
+            `<button type="button" class="staff-dot ${i === state.idx ? 'active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`
           ).join('');
-          dotsWrap.querySelectorAll('.staff-dot').forEach(d => {
+          state.dotsWrap.querySelectorAll('.staff-dot').forEach(d => {
             d.addEventListener('click', () => {
-              idx = parseInt(d.getAttribute('data-i'), 10);
-              progress = 0;
-              renderSlide();
+              state.idx = parseInt(d.getAttribute('data-i'), 10);
+              sharedProgress = 0;
+              sliders.forEach(s => { s.fill.style.width = '0%'; });
+              state.render();
             });
           });
-        }
+        };
 
         el.querySelector('.s-prev').addEventListener('click', () => {
-          idx = (idx - 1 + cfg.members.length) % cfg.members.length;
-          progress = 0;
-          renderSlide();
+          state.idx = (state.idx - 1 + state.members.length) % state.members.length;
+          sharedProgress = 0;
+          sliders.forEach(s => { s.fill.style.width = '0%'; });
+          state.render();
         });
         el.querySelector('.s-next').addEventListener('click', () => {
-          idx = (idx + 1) % cfg.members.length;
-          progress = 0;
-          renderSlide();
+          state.idx = (state.idx + 1) % state.members.length;
+          sharedProgress = 0;
+          sliders.forEach(s => { s.fill.style.width = '0%'; });
+          state.render();
         });
-        el.addEventListener('mouseenter', () => { paused = true; });
-        el.addEventListener('mouseleave', () => { paused = false; });
+        el.addEventListener('mouseenter', () => { sharedHoverCount++; });
+        el.addEventListener('mouseleave', () => { sharedHoverCount = Math.max(0, sharedHoverCount - 1); });
 
-        renderSlide();
-
-        setInterval(() => {
-          if (paused) return;
-          progress += 5;
-          if (progress >= 100) {
-            progress = 0;
-            idx = (idx + 1) % cfg.members.length;
-            renderSlide();
-          }
-          fill.style.width = `${progress}%`;
-        }, 150);
+        state.render();
+        sliders.push(state);
       });
+
+      setInterval(() => {
+        if (sharedHoverCount > 0 || sliders.length === 0) return;
+        sharedProgress += 5;
+        if (sharedProgress >= 100) {
+          sharedProgress = 0;
+          sliders.forEach(s => {
+            s.idx = (s.idx + 1) % s.members.length;
+            s.render();
+          });
+        }
+        sliders.forEach(s => {
+          s.fill.style.width = `${sharedProgress}%`;
+        });
+      }, 150);
     })();
   </script>
 </body>
