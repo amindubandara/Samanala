@@ -260,7 +260,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-heading">Contact DGM Office</h4>
+        <h4 class="footer-heading" data-i18n="footerContactDgm">Contact DGM Office</h4>
         <ul class="footer-links">
           <li>No: 158/5, New Town, Ratnapura</li>
           <li>Tel: +94 45 222 5002 / 5003</li>
@@ -276,7 +276,7 @@
   </footer>
 
   <!-- Main JS for data and translations -->
-  <script src="app.js?v=20261218_img"></script>
+  <script src="app.js?v=20261230_i18n_v2"></script>
 
   <!-- Standalone Station Page Renderer -->
   <script>
@@ -374,11 +374,11 @@
         <div class="station-map-section" style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,0.04);">
           <div style="background:linear-gradient(135deg, #4b061d 0%, #630826 100%); color:#ffffff; padding:16px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
             <div>
-              <h3 style="margin:0; font-size:1.15rem; font-weight:800;"><i class="fa-solid fa-map-location-dot" style="margin-right:8px;"></i>Location &amp; Route Map</h3>
+              <h3 style="margin:0; font-size:1.15rem; font-weight:800;"><i class="fa-solid fa-map-location-dot" style="margin-right:8px;"></i>${t.stationMapTitle || 'Location & Route Map'}</h3>
               <span style="font-size:0.84rem; opacity:0.9;">${mapMeta.loc} &bull; ${mapMeta.coords.replace(',', ', ')}</span>
             </div>
             <a href="https://www.google.com/maps/dir/?api=1&destination=${mapMeta.coords}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:10px; background:#6f9831; color:#ffffff; font-weight:700; font-size:0.86rem; text-decoration:none;">
-              <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+              <i class="fa-solid fa-diamond-turn-right"></i> ${t.btnGetDirections || 'Get Directions'}
             </a>
           </div>
           <iframe

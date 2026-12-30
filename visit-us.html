@@ -416,9 +416,9 @@
       <!-- EMBEDDED OFFICIAL VISIT BOOKING PORTAL -->
       <section class="visit-booking-section" id="bookingFormSection">
         <div class="visit-booking-header">
-          <h2><i class="fa-solid fa-calendar-check" style="margin-right: 10px;"></i>Power Station Visit Booking</h2>
+          <h2><i class="fa-solid fa-calendar-check" style="margin-right: 10px;"></i><span data-i18n="visitBookingTitle">Power Station Visit Booking</span></h2>
           <a href="https://samanalacomplex.lk/calander/php-calendar/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass" style="color: #ffffff; border-color: rgba(255,255,255,0.45); white-space: nowrap;">
-            <i class="fa-solid fa-up-right-from-square" style="margin-right: 6px;"></i>Open in New Tab
+            <i class="fa-solid fa-up-right-from-square" style="margin-right: 6px;"></i><span data-i18n="visitOpenNewTab">Open in New Tab</span>
           </a>
         </div>
 
@@ -436,8 +436,8 @@
       <!-- POWER STATION LOCATION & ROUTE MAP -->
       <section class="visit-map-section" id="stationMapSection">
         <div class="visit-map-header">
-          <h2><i class="fa-solid fa-map-location-dot" style="margin-right: 10px;"></i>Power Stations Location &amp; Route Map</h2>
-          <span style="font-size: 0.88rem; opacity: 0.9;">Select a station to view map &amp; get Google Maps directions</span>
+          <h2><i class="fa-solid fa-map-location-dot" style="margin-right: 10px;"></i><span data-i18n="visitMapTitle">Power Stations Location &amp; Route Map</span></h2>
+          <span style="font-size: 0.88rem; opacity: 0.9;" data-i18n="visitMapSub">Select a station to view map &amp; get Google Maps directions</span>
         </div>
 
         <div class="visit-map-tabs" id="mapStationTabs">
@@ -464,7 +464,7 @@
             <span id="mapStationDesc">Belihuloya / Balangoda, Sabaragamuwa Province (120 MW) • Coordinates: 6.58417, 80.80806</span>
           </div>
           <a id="mapDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=6.58417,80.80806" target="_blank" rel="noopener noreferrer" class="btn-map-directions">
-            <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+            <i class="fa-solid fa-diamond-turn-right"></i> <span data-i18n="btnGetDirections">Get Directions</span>
           </a>
         </div>
 
@@ -501,7 +501,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4 class="footer-heading">Contact DGM Office</h4>
+        <h4 class="footer-heading" data-i18n="footerContactDgm">Contact DGM Office</h4>
         <ul class="footer-links">
           <li>No: 158/5, New Town, Ratnapura</li>
           <li>Tel: +94 45 222 5002 / 5003</li>
@@ -516,7 +516,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261230_mwh"></script>
+  <script src="app.js?v=20261230_i18n_v2"></script>
   <script>
     (function () {
       const tabs = document.querySelectorAll('#mapStationTabs .map-station-btn');
