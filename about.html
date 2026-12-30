@@ -526,6 +526,38 @@
         }
       };
 
+      const UNIT_LABELS = {
+        'slider-director': { en: 'Director Unit Team', si: 'අධ්‍යක්ෂ අංශ කණ්ඩායම', ta: 'இயக்குநர் பிரிவு குழு' },
+        'slider-hr': { en: 'HR Unit Team', si: 'මානව සම්පත් අංශ කණ්ඩායම', ta: 'மனித வளப் பிரிவு குழு' },
+        'slider-accounts': { en: 'Accounts Unit Team', si: 'ගිණුම් අංශ කණ්ඩායම', ta: 'கணக்குப் பிரிவு குழு' }
+      };
+
+      const ROLE_I18N = {
+        'Deputy General Manager': { si: 'නියෝජ්‍ය සාමාන්‍යාධිකාරී', ta: 'துணைப் பொது முகாமையாளர்' },
+        'Chief Engineer - Mechanical': { si: 'ප්‍රධාන ඉංජිනේරු - යාන්ත්‍රික', ta: 'தலைமை பொறியாளர் - இயந்திரவியல்' },
+        'Civil Engineer': { si: 'සිවිල් ඉංජිනේරු', ta: 'சிவில் பொறியாளர்' },
+        'Admin Coordinator': { si: 'පරිපාලන සම්බන්ධීකාරක', ta: 'நிர்வாக ஒருங்கிணைப்பாளர்' },
+        'Clerk': { si: 'ලිපිකරු', ta: 'எழுதுநர்' },
+        'Office Employee': { si: 'කාර්යාල සේවක', ta: 'அலுவலக ஊழியர்' },
+        'Driver': { si: 'රියදුරු', ta: 'சாரதி' },
+        'Security Guard': { si: 'ආරක්ෂක නිලධාරී', ta: 'பாதுகாப்பு உத்தியோகத்தர்' },
+        'Human Resources Assistant': { si: 'මානව සම්පත් සහකාර', ta: 'மனித வள உதவியாளர்' },
+        'Typist - English': { si: 'යතුරු ලියන්නා - ඉංග්‍රීසි', ta: 'தட்டச்சர் - ஆங்கிலம்' },
+        'Accountant': { si: 'ගණකාධිකාරී', ta: 'கணக்காளர்' },
+        'Accounting Assistant': { si: 'ගිණුම් සහකාර', ta: 'கணக்கு உதவியாளர்' },
+        'Account Assistant (Ledger)': { si: 'ගිණුම් සහකාර (ලෙජර්)', ta: 'கணக்கு உதவியாளர் (பேரேடு)' },
+        'KKS': { si: 'කාර්යාල කාර්ය සහායක (KKS)', ta: 'அலுவலக உதவியாளர் (KKS)' }
+      };
+
+      function getLang() {
+        return localStorage.getItem('samanala_lang') || 'en';
+      }
+
+      function trRole(role, lang) {
+        if (lang === 'en' || !ROLE_I18N[role]) return role;
+        return ROLE_I18N[role][lang] || role;
+      }
+
       function getInitials(name) {
         return (name || '').split(/[\s.]+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase();
       }
@@ -541,7 +573,7 @@
 
         el.innerHTML = `
           <div class="staff-slider-top">
-            <span class="staff-slider-label">${cfg.label} (<span class="s-counter">1/${cfg.members.length}</span>)</span>
+            <span class="staff-slider-label"><span class="s-unit-title">${cfg.label}</span> (<span class="s-counter">1/${cfg.members.length}</span>)</span>
             <div class="staff-slider-arrows">
               <button type="button" class="staff-nav-btn s-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
               <button type="button" class="staff-nav-btn s-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
@@ -553,8 +585,10 @@
         `;
 
         const state = {
+          id: containerId,
           idx: 0,
           members: cfg.members,
+          unitTitleEl: el.querySelector('.s-unit-title'),
           stage: el.querySelector('.staff-slide-stage'),
           counter: el.querySelector('.s-counter'),
           dotsWrap: el.querySelector('.staff-dots'),
@@ -562,8 +596,11 @@
         };
 
         state.render = function () {
+          const lang = getLang();
           const m = state.members[state.idx];
           const initials = getInitials(m.name);
+          const idLbl = lang === 'si' ? 'හැඳුනුම් අංකය' : lang === 'ta' ? 'அடையாள எண்' : 'ID';
+          state.unitTitleEl.textContent = (UNIT_LABELS[state.id] && UNIT_LABELS[state.id][lang]) || cfg.label;
           state.counter.textContent = `${state.idx + 1}/${state.members.length}`;
           state.stage.innerHTML = `
             <div class="staff-photo-slot">
@@ -574,8 +611,8 @@
               </div>
             </div>
             <div class="staff-member-name">${m.name}</div>
-            <div class="staff-member-role">${m.role}</div>
-            <span class="staff-member-id">ID: ${m.id}</span>
+            <div class="staff-member-role">${trRole(m.role, lang)}</div>
+            <span class="staff-member-id">${idLbl}: ${m.id}</span>
           `;
           state.dotsWrap.innerHTML = state.members.map((_, i) =>
             `<button type="button" class="staff-dot ${i === state.idx ? 'active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`
@@ -607,6 +644,12 @@
 
         state.render();
         sliders.push(state);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTimeout(() => { sliders.forEach(s => s.render()); }, 0);
+        });
       });
 
       setInterval(() => {
