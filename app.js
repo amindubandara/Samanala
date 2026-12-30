@@ -844,7 +844,7 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key]) {
-      if (key === 'heroTitle') {
+      if (key === 'heroTitle' || key === 'heroWelcomeTitle') {
         el.innerHTML = t[key];
       } else {
         el.innerText = t[key];
