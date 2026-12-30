@@ -90,7 +90,7 @@ const TRANSLATIONS = {
     runningUnitsLbl: 'Running Units',
     standbyUnitsLbl: 'Standby Units',
     gridFreqLbl: 'Grid Frequency',
-    genBreakdownTitle: 'Samanala Complex — Daily Statistics & Generation Breakdown (GWh)',
+    genBreakdownTitle: 'Samanala Complex — Daily Statistics & Generation Breakdown (MWh)',
     genBreakdownSub: 'Cumulative values for Fiscal Year 2026',
     refreshBtn: 'Refresh Data',
     resSub: 'HYDROLOGICAL MONITORING',
@@ -223,7 +223,7 @@ const TRANSLATIONS = {
     runningUnitsLbl: 'ක්‍රියාත්මක ඒකක',
     standbyUnitsLbl: 'සූදානම් ඒකක',
     gridFreqLbl: 'පද්ධති සංඛ්‍යාතය',
-    genBreakdownTitle: 'සමනල සංකීර්ණය — දෛනික සංඛ්‍යාලේඛන හා ජනන විශ්ලේෂණය (GWh)',
+    genBreakdownTitle: 'සමනල සංකීර්ණය — දෛනික සංඛ්‍යාලේඛන හා ජනන විශ්ලේෂණය (MWh)',
     genBreakdownSub: '2026 මූල්‍ය වර්ෂයේ සමුච්චිත දත්ත',
     refreshBtn: 'දත්ත යාවත්කාලීන කරන්න',
     resSub: 'ජල විද්‍යාත්මක නිරීක්ෂණ',
@@ -356,7 +356,7 @@ const TRANSLATIONS = {
     runningUnitsLbl: 'இயங்கும் அலகுகள்',
     standbyUnitsLbl: 'தயார் அலகுகள்',
     gridFreqLbl: 'கட்டமைப்பு அதிர்வெண்',
-    genBreakdownTitle: 'சமநல வளாகம் — தினசரி புள்ளிவிவரம் (GWh)',
+    genBreakdownTitle: 'சமநல வளாகம் — தினசரி புள்ளிவிவரம் (MWh)',
     genBreakdownSub: '2026 நிதியாண்டின் திரட்டப்பட்ட மதிப்புகள்',
     refreshBtn: 'தரவைப் புதுப்பி',
     resSub: 'நீரியல் கண்காணிப்பு',
@@ -1467,9 +1467,9 @@ function renderGenerationBreakdownTable() {
   const tbody = document.getElementById('genBreakdownTbody');
   if (!tbody) return;
 
-  const lblDaily = currentLang === 'si' ? 'දෛනික ජනනය (නවතම දිනය - GWh)' : currentLang === 'ta' ? 'தினசரி உற்பத்தி (கடைசி தேதி - GWh)' : 'Daily Gen. (Latest Date - GWh)';
-  const lblAnnual = currentLang === 'si' ? '2026 සමුච්චිත වාර්ෂික ජනනය (GWh)' : currentLang === 'ta' ? '2026 திரட்டப்பட்ட வருடாந்திர உற்பத்தி (GWh)' : 'Cumulative Annual Gen. (2026 GWh)';
-  const lblExp = currentLang === 'si' ? 'අපේක්ෂිත වාර්ෂික ජනනය (ඉලක්කය GWh)' : currentLang === 'ta' ? 'எதிர்பார்க்கப்படும் வருடாந்திர உற்பத்தி (இலக்கு GWh)' : 'Expected Annual Gen. (Target GWh)';
+  const lblDaily = currentLang === 'si' ? 'දෛනික ජනනය (නවතම දිනය - MWh)' : currentLang === 'ta' ? 'தினசரி உற்பத்தி (கடைசி தேதி - MWh)' : 'Daily Gen. (Latest Date - MWh)';
+  const lblAnnual = currentLang === 'si' ? '2026 සමුච්චිත වාර්ෂික ජනනය (MWh)' : currentLang === 'ta' ? '2026 திரட்டப்பட்ட வருடாந்திர உற்பத்தி (MWh)' : 'Cumulative Annual Gen. (2026 MWh)';
+  const lblExp = currentLang === 'si' ? 'අපේක්ෂිත වාර්ෂික ජනනය (ඉලක්කය MWh)' : currentLang === 'ta' ? 'எதிர்பார்க்கப்படும் வருடாந்திர உற்பத்தி (இலக்கு MWh)' : 'Expected Annual Gen. (Target MWh)';
   const lblDate = currentLang === 'si' ? 'දත්ත වාර්තාගත දිනය' : currentLang === 'ta' ? 'தரவு பதிவு தேதி' : 'Latest Date of Data';
 
   let dailyTotal = 0, annualTotal = 0, expTotal = 0;
@@ -1479,21 +1479,26 @@ function renderGenerationBreakdownTable() {
   let row3 = `<tr><td>${lblExp}</td>`;
   let row4 = `<tr><td>${lblDate}</td>`;
 
+  const fmtMwh = (val) => val.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
   STATIONS_DATA.forEach(s => {
+    const dailyMwh = s.dailyGenGwh * 1000;
+    const annualMwh = s.annualGenGwh * 1000;
+    const expMwh = (parseFloat(s.annualTargetGwh) || 0) * 1000;
+
     dailyTotal += s.dailyGenGwh;
     annualTotal += s.annualGenGwh;
-    const expVal = parseFloat(s.annualTargetGwh) || 0;
-    expTotal += expVal;
+    expTotal += (parseFloat(s.annualTargetGwh) || 0);
 
-    row1 += `<td>${s.dailyGenGwh.toFixed(3)}</td>`;
-    row2 += `<td>${s.annualGenGwh.toFixed(3)}</td>`;
-    row3 += `<td>${expVal.toFixed(3)}</td>`;
+    row1 += `<td>${fmtMwh(dailyMwh)}</td>`;
+    row2 += `<td>${fmtMwh(annualMwh)}</td>`;
+    row3 += `<td>${fmtMwh(expMwh)}</td>`;
     row4 += `<td style="font-size:0.75rem; color:#15803d; font-weight:600;">${currentRecordDate}</td>`;
   });
 
-  row1 += `<td class="col-total">${dailyTotal.toFixed(3)}</td></tr>`;
-  row2 += `<td class="col-total">${annualTotal.toFixed(3)}</td></tr>`;
-  row3 += `<td class="col-total">${expTotal.toFixed(3)}</td></tr>`;
+  row1 += `<td class="col-total">${fmtMwh(dailyTotal * 1000)}</td></tr>`;
+  row2 += `<td class="col-total">${fmtMwh(annualTotal * 1000)}</td></tr>`;
+  row3 += `<td class="col-total">${fmtMwh(expTotal * 1000)}</td></tr>`;
   row4 += `<td class="col-total" style="font-size:0.75rem; color:#15803d; font-weight:700;">${currentRecordDate}</td></tr>`;
 
   tbody.innerHTML = row1 + row2 + row3 + row4;
