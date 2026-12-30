@@ -232,6 +232,103 @@
       border: 1px solid #fecaca;
       color: #991b1b;
     }
+
+    /* Power Station Route & Location Map */
+    .visit-map-section {
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .visit-map-header {
+      background: linear-gradient(135deg, var(--egl-maroon-dark) 0%, var(--egl-maroon) 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .visit-map-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    .visit-map-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 24px;
+      background: #faf6f7;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .map-station-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid #d9cfd3;
+      background: #ffffff;
+      color: var(--egl-maroon-dark);
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-station-btn:hover {
+      border-color: var(--egl-maroon);
+      color: var(--egl-maroon);
+    }
+    .map-station-btn.active {
+      background: var(--egl-maroon);
+      color: #ffffff;
+      border-color: var(--egl-maroon);
+      box-shadow: 0 4px 12px rgba(99, 8, 38, 0.25);
+    }
+    .visit-map-info-bar {
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+    .visit-map-info-text strong {
+      color: var(--egl-maroon-dark);
+      font-size: 1rem;
+    }
+    .visit-map-info-text span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-map-directions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--egl-green);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-map-directions:hover {
+      background: var(--egl-green-dark);
+      color: #ffffff;
+    }
   </style>
 </head>
 
@@ -335,6 +432,52 @@
           </iframe>
         </div>
       </section>
+
+      <!-- POWER STATION LOCATION & ROUTE MAP -->
+      <section class="visit-map-section" id="stationMapSection">
+        <div class="visit-map-header">
+          <h2><i class="fa-solid fa-map-location-dot" style="margin-right: 10px;"></i>Power Stations Location &amp; Route Map</h2>
+          <span style="font-size: 0.88rem; opacity: 0.9;">Select a station to view map &amp; get Google Maps directions</span>
+        </div>
+
+        <div class="visit-map-tabs" id="mapStationTabs">
+          <button type="button" class="map-station-btn active" data-name="Samanalawewa Power Station" data-loc="Belihuloya / Balangoda, Sabaragamuwa Province (120 MW)" data-coords="6.58417,80.80806">
+            <i class="fa-solid fa-location-dot"></i> Samanalawewa
+          </button>
+          <button type="button" class="map-station-btn" data-name="Kukule Ganga Power Station" data-loc="Molkawa / Kalawana (Dam Visits Only • 70 MW)" data-coords="6.60356,80.28448">
+            <i class="fa-solid fa-location-dot"></i> Kukule Ganga
+          </button>
+          <button type="button" class="map-station-btn" data-name="Inginiyagala Power Station" data-loc="Inginiyagala, Ampara District, Eastern Province (11.25 MW)" data-coords="7.2138,81.5432">
+            <i class="fa-solid fa-location-dot"></i> Inginiyagala
+          </button>
+          <button type="button" class="map-station-btn" data-name="Udawalawa Power Station" data-loc="Udawalawa, Ratnapura District (6 MW)" data-coords="6.43194,80.85056">
+            <i class="fa-solid fa-location-dot"></i> Udawalawa
+          </button>
+          <button type="button" class="map-station-btn" data-name="Uma Oya Power Station" data-loc="Karandagolla / Wellawaya, Uva Province (120 MW)" data-coords="6.9140,80.9333">
+            <i class="fa-solid fa-location-dot"></i> Uma Oya
+          </button>
+        </div>
+
+        <div class="visit-map-info-bar">
+          <div class="visit-map-info-text">
+            <strong id="mapStationTitle">Samanalawewa Power Station</strong>
+            <span id="mapStationDesc">Belihuloya / Balangoda, Sabaragamuwa Province (120 MW) • Coordinates: 6.58417, 80.80806</span>
+          </div>
+          <a id="mapDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=6.58417,80.80806" target="_blank" rel="noopener noreferrer" class="btn-map-directions">
+            <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+          </a>
+        </div>
+
+        <iframe
+          id="stationMapFrame"
+          src="https://maps.google.com/maps?q=6.58417,80.80806&z=13&output=embed"
+          title="Samanala Complex Power Station Map"
+          style="width: 100%; height: 460px; border: none; display: block;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </section>
     </div>
   </main>
 
@@ -374,5 +517,30 @@
   </footer>
 
   <script src="app.js?v=20261230_mwh"></script>
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('#mapStationTabs .map-station-btn');
+      const titleEl = document.getElementById('mapStationTitle');
+      const descEl = document.getElementById('mapStationDesc');
+      const dirLink = document.getElementById('mapDirectionsLink');
+      const mapFrame = document.getElementById('stationMapFrame');
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', function () {
+          tabs.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          const name = this.getAttribute('data-name');
+          const loc = this.getAttribute('data-loc');
+          const coords = this.getAttribute('data-coords');
+
+          if (titleEl) titleEl.textContent = name;
+          if (descEl) descEl.textContent = `${loc} • Coordinates: ${coords.replace(',', ', ')}`;
+          if (dirLink) dirLink.href = `https://www.google.com/maps/dir/?api=1&destination=${coords}`;
+          if (mapFrame) mapFrame.src = `https://maps.google.com/maps?q=${coords}&z=13&output=embed`;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
