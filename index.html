@@ -31,6 +31,46 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css?v=20261218_btn">
 
+  <style>
+    .hero-text-stage {
+      position: relative;
+      display: grid;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .hero-intro-phase,
+    .hero-main-phase {
+      grid-area: 1 / 1;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .hero-intro-phase {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-main-phase {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .hero-text-stage.show-main .hero-intro-phase {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    .hero-text-stage.show-main .hero-main-phase {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .hero-welcome-sub {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 10px;
+      letter-spacing: 0.02em;
+    }
+  </style>
+
   <!-- Home Page Only: Scroll-Driven Dual Background Images -->
   <style>
     .home-scroll-bg {
@@ -196,9 +236,19 @@
         <div class="hero-slide active">
           <div class="container hero-container">
             <div class="hero-content">
-              <h1 class="hero-title" data-i18n="heroTitle">
-                Powering Sri Lanka’s Future Through <span class="gradient-text">Sustainable Hydropower</span> Generation
-              </h1>
+              <div class="hero-text-stage" id="heroTextStage">
+                <div class="hero-intro-phase">
+                  <h1 class="hero-title" style="margin-bottom: 0;">
+                    Welcome To <span class="gradient-text">Samanala Hydro Power Complex</span>
+                  </h1>
+                  <p class="hero-welcome-sub">Hydro Power Complex in Electricity Generation Lanka (Pvt) Ltd</p>
+                </div>
+                <div class="hero-main-phase">
+                  <h1 class="hero-title" style="margin-bottom: 0;" data-i18n="heroTitle">
+                    Powering Sri Lanka’s Future Through <span class="gradient-text">Sustainable Hydropower</span> Generation
+                  </h1>
+                </div>
+              </div>
               <div class="hero-cta-group">
                 <a href="#telemetry" class="btn btn-primary-gradient btn-lg">
                   <i class="fa-solid fa-chart-line"></i> <span data-i18n="heroBtnTelemetry">View Daily Statistics</span>
@@ -1324,6 +1374,13 @@
       }
       window.addEventListener('scroll', updateHomeScrollBg, { passive: true });
       updateHomeScrollBg();
+
+      var heroStage = document.getElementById('heroTextStage');
+      if (heroStage) {
+        setTimeout(function () {
+          heroStage.classList.add('show-main');
+        }, 3500);
+      }
     })();
   </script>
 </body>
