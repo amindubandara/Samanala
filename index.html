@@ -69,6 +69,12 @@
       margin-top: 10px;
       letter-spacing: 0.02em;
     }
+    @media (min-width: 768px) {
+      .hero-title-welcome {
+        white-space: nowrap;
+        font-size: clamp(1.45rem, 2.95vw, 2.65rem) !important;
+      }
+    }
   </style>
 
   <!-- Home Page Only: Scroll-Driven Dual Background Images -->
@@ -238,7 +244,7 @@
             <div class="hero-content">
               <div class="hero-text-stage" id="heroTextStage">
                 <div class="hero-intro-phase">
-                  <h1 class="hero-title" style="margin-bottom: 0;">
+                  <h1 class="hero-title hero-title-welcome" style="margin-bottom: 0;">
                     Welcome To <span class="gradient-text">Samanala Hydro Power Complex</span>
                   </h1>
                   <p class="hero-welcome-sub">Hydro Power Complex in Electricity Generation Lanka (Pvt) Ltd</p>
