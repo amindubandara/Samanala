@@ -63,16 +63,20 @@
       pointer-events: auto;
     }
     .hero-welcome-sub {
-      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-size: clamp(1.15rem, 2.1vw, 1.65rem);
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-top: 12px;
       letter-spacing: 0.02em;
     }
     @media (min-width: 768px) {
+      .hero-content {
+        max-width: 100% !important;
+      }
       .hero-title-welcome {
         white-space: nowrap;
-        font-size: clamp(1.45rem, 2.95vw, 2.65rem) !important;
+        font-size: clamp(1.85rem, 3.65vw, 3.5rem) !important;
+        line-height: 1.15 !important;
       }
     }
   </style>
