@@ -1070,6 +1070,36 @@ function renderStationDetailsView(stationId) {
     `;
   }).join('');
 
+  const STATION_MAP_DATA = {
+    SMW: { coords: '6.58417,80.80806', loc: 'Belihuloya / Balangoda, Sabaragamuwa Province' },
+    KUK: { coords: '6.60356,80.28448', loc: 'Molkawa / Kalawana, Kalutara / Ratnapura' },
+    UMA: { coords: '6.9140,80.9333', loc: 'Karandagolla / Wellawaya, Uva Province' },
+    ING: { coords: '7.2138,81.5432', loc: 'Inginiyagala, Ampara District, Eastern Province' },
+    UDA: { coords: '6.43194,80.85056', loc: 'Udawalawa, Ratnapura District' }
+  };
+  const mapMeta = STATION_MAP_DATA[st.id] || STATION_MAP_DATA.SMW;
+  const stationMapHtml = `
+    <div class="station-map-section" style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+      <div style="background:linear-gradient(135deg, #4b061d 0%, #630826 100%); color:#ffffff; padding:16px 22px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h3 style="margin:0; font-size:1.15rem; font-weight:800;"><i class="fa-solid fa-map-location-dot" style="margin-right:8px;"></i>Location &amp; Route Map</h3>
+          <span style="font-size:0.84rem; opacity:0.9;">${mapMeta.loc} &bull; ${mapMeta.coords.replace(',', ', ')}</span>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${mapMeta.coords}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:10px; background:#6f9831; color:#ffffff; font-weight:700; font-size:0.86rem; text-decoration:none;">
+          <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+        </a>
+      </div>
+      <iframe
+        src="https://maps.google.com/maps?q=${mapMeta.coords}&z=13&output=embed"
+        title="${stationName} Location Map"
+        style="width:100%; height:400px; border:none; display:block;"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+  `;
+
   content.innerHTML = `
     <div class="station-top-grid">
       <div class="station-hero-image-wrap">
@@ -1116,6 +1146,8 @@ function renderStationDetailsView(stationId) {
     </div>
 
     ${galleryHtml}
+
+    ${stationMapHtml}
 
     <div class="station-all-switcher">
       <div class="station-all-switcher-title">
